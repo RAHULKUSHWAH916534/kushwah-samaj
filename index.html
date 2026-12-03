@@ -46,9 +46,10 @@
 
     <!-- मुख्य नेविगेशन मेन्यू -->
     <nav class="bg-white text-slate-700 border-b overflow-x-auto">
-      <div class="max-w-6xl mx-auto px-2 flex space-x-1 md:space-x-3 text-sm whitespace-nowrap">
+      <div class="max-w-6xl mx-auto px-2 flex space-x-1 md:space-x-2 text-sm whitespace-nowrap">
         <button onclick="showTab('home')" id="nav-home" class="px-3 py-3 tab-active">मुख्य पृष्ठ</button>
         <button onclick="showTab('finance')" id="nav-finance" class="px-3 py-3">आय-व्यय एवं रसीद</button>
+        <button onclick="showTab('dharmashala')" id="nav-dharmashala" class="px-3 py-3 text-teal-700 font-semibold">धर्मशाला बुकिंग</button>
         <button onclick="showTab('donors')" id="nav-donors" class="px-3 py-3 text-amber-700 font-semibold">दानदाता सूची</button>
         <button onclick="showTab('dues')" id="nav-dues" class="px-3 py-3 text-rose-700 font-semibold">बकायादार सूची</button>
         <button onclick="showTab('register')" id="nav-register" class="px-3 py-3">परिवार पंजीयन</button>
@@ -93,30 +94,34 @@
       </div>
 
       <!-- त्वरित सुविधाएं -->
-      <div class="grid grid-cols-2 md:grid-cols-6 gap-3">
-        <button onclick="showTab('register')" class="bg-orange-50 hover:bg-orange-100 border border-orange-200 p-4 rounded-xl text-center">
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
+        <button onclick="showTab('register')" class="bg-orange-50 hover:bg-orange-100 border border-orange-200 p-3.5 rounded-xl text-center">
           <div class="text-2xl mb-1">👨‍👩‍👧‍👦</div>
-          <div class="font-bold text-orange-800 text-sm">नया परिवार पंजीयन</div>
+          <div class="font-bold text-orange-800 text-xs">नया परिवार पंजीयन</div>
         </button>
-        <button onclick="showTab('finance')" class="bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 p-4 rounded-xl text-center">
+        <button onclick="showTab('dharmashala')" class="bg-teal-50 hover:bg-teal-100 border border-teal-300 p-3.5 rounded-xl text-center">
+          <div class="text-2xl mb-1">🏛️</div>
+          <div class="font-bold text-teal-800 text-xs">धर्मशाला बुकिंग</div>
+        </button>
+        <button onclick="showTab('finance')" class="bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 p-3.5 rounded-xl text-center">
           <div class="text-2xl mb-1">🧾</div>
-          <div class="font-bold text-emerald-800 text-sm">आय-व्यय व रसीद</div>
+          <div class="font-bold text-emerald-800 text-xs">आय-व्यय व रसीद</div>
         </button>
-        <button onclick="showTab('donors')" class="bg-amber-50 hover:bg-amber-100 border border-amber-300 p-4 rounded-xl text-center">
+        <button onclick="showTab('donors')" class="bg-amber-50 hover:bg-amber-100 border border-amber-300 p-3.5 rounded-xl text-center">
           <div class="text-2xl mb-1">🤝</div>
-          <div class="font-bold text-amber-900 text-sm">दानदाता सूची</div>
+          <div class="font-bold text-amber-900 text-xs">दानदाता सूची</div>
         </button>
-        <button onclick="showTab('dues')" class="bg-rose-50 hover:bg-rose-100 border border-rose-200 p-4 rounded-xl text-center">
+        <button onclick="showTab('dues')" class="bg-rose-50 hover:bg-rose-100 border border-rose-200 p-3.5 rounded-xl text-center">
           <div class="text-2xl mb-1">⚠️</div>
-          <div class="font-bold text-rose-800 text-sm">बकायादार सूची</div>
+          <div class="font-bold text-rose-800 text-xs">बकायादार सूची</div>
         </button>
-        <button onclick="showTab('notices')" class="bg-blue-50 hover:bg-blue-100 border border-blue-200 p-4 rounded-xl text-center">
+        <button onclick="showTab('notices')" class="bg-blue-50 hover:bg-blue-100 border border-blue-200 p-3.5 rounded-xl text-center">
           <div class="text-2xl mb-1">📢</div>
-          <div class="font-bold text-blue-800 text-sm">सार्वजनिक सूचनाएं</div>
+          <div class="font-bold text-blue-800 text-xs">सार्वजनिक सूचनाएं</div>
         </button>
-        <button onclick="showTab('census')" class="bg-purple-50 hover:bg-purple-100 border border-purple-200 p-4 rounded-xl text-center">
+        <button onclick="showTab('census')" class="bg-purple-50 hover:bg-purple-100 border border-purple-200 p-3.5 rounded-xl text-center col-span-2 md:col-span-1">
           <div class="text-2xl mb-1">📊</div>
-          <div class="font-bold text-purple-800 text-sm">जनगणना आंकड़े</div>
+          <div class="font-bold text-purple-800 text-xs">जनगणना आंकड़े</div>
         </button>
       </div>
 
@@ -147,6 +152,38 @@
               </tr>
             </thead>
             <tbody id="public-finance-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2C. धर्मशाला किराया एवं बुकिंग विवरण (DHARMASHALA BOOKING) -->
+    <section id="tab-dharmashala" class="hidden space-y-4">
+      <div class="bg-white p-5 rounded-xl shadow-sm border border-teal-300">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-4 border-b pb-3">
+          <div>
+            <h2 class="text-xl font-bold text-teal-800">🏛️ समाज धर्मशाला किराया एवं बुकिंग सूची</h2>
+            <p class="text-xs text-slate-500">धर्मशाला किराये पर लेने वाले व्यक्ति का नाम, बुकिंग दिनांक, बुकिंग कार्य एवं प्राप्त किराया राशि का सार्वजनिक विवरण।</p>
+          </div>
+          <div class="bg-teal-50 border border-teal-300 px-4 py-2 rounded-xl text-right">
+            <span class="text-xs text-slate-600 block">कुल धर्मशाला किराया आय</span>
+            <span id="total-dharmashala-amount" class="text-lg font-extrabold text-teal-800">₹0</span>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead class="bg-teal-50 text-teal-900">
+              <tr>
+                <th class="p-3 border">क्र.</th>
+                <th class="p-3 border">बुकिंग दिनांक</th>
+                <th class="p-3 border">बुकिंग करने वाले का नाम</th>
+                <th class="p-3 border">बुकिंग कार्य / प्रयोजन</th>
+                <th class="p-3 border">बुकिंग राशि (₹)</th>
+                <th class="p-3 border">रसीद</th>
+              </tr>
+            </thead>
+            <tbody id="public-dharmashala-table"></tbody>
           </table>
         </div>
       </div>
@@ -421,6 +458,63 @@
         </div>
       </div>
 
+      <!-- सचिव द्वारा नई आय / धर्मशाला बुकिंग / दान / व्यय प्रविष्टि और रसीद अपलोड -->
+      <div class="bg-white p-5 rounded-xl shadow-sm border border-teal-200 no-print">
+        <h3 class="text-lg font-bold text-slate-800 mb-1">➕ नई आय / धर्मशाला बुकिंग / दान / व्यय प्रविष्टि</h3>
+        <p class="text-xs text-slate-500 mb-3">
+          • <b>धर्मशाला किराया / बुकिंग</b> चुनने पर बुकिंग दिनांक, व्यक्ति का नाम, राशि और बुकिंग कार्य स्वतः <b>धर्मशाला बुकिंग</b> टैब में दिखेगा।<br>
+          • <b>दान एवं चंदा</b> चुनने पर दानदाता का नाम स्वतः <b>दानदाता सूची</b> टैब में दिखेगा।
+        </p>
+        <form id="financeEntryForm" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div>
+            <label class="block font-semibold mb-1">लेन-देन का प्रकार *</label>
+            <select id="ie_type" required class="w-full border rounded-lg p-2">
+              <option value="income">आय (जमा राशि / धर्मशाला किराया / दान)</option>
+              <option value="expense">व्यय (खर्च राशि)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">श्रेणी *</label>
+            <select id="ie_category" required class="w-full border rounded-lg p-2">
+              <option value="धर्मशाला किराया / बुकिंग">धर्मशाला किराया / बुकिंग (धर्मशाला सूची में दिखेगा)</option>
+              <option value="दान एवं चंदा">दान एवं चंदा (दानदाता सूची में दिखेगा)</option>
+              <option value="सदस्यता शुल्क">सदस्यता शुल्क</option>
+              <option value="परिवार पंजीयन शुल्क">परिवार पंजीयन शुल्क</option>
+              <option value="सामाजिक कार्यक्रम">सामाजिक कार्यक्रम</option>
+              <option value="विवाह सम्मेलन">विवाह सम्मेलन</option>
+              <option value="शिक्षा एवं गरीब सहायता">शिक्षा एवं गरीब सहायता</option>
+              <option value="भवन निर्माण">भवन निर्माण</option>
+              <option value="अन्य">अन्य</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">बुकिंग / लेन-देन राशि (₹) *</label>
+            <input type="number" id="ie_amount" required min="1" class="w-full border rounded-lg p-2" placeholder="उदा. 5100">
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">बुकिंग करने वाले / दानदाता का नाम *</label>
+            <input type="text" id="ie_party" required class="w-full border rounded-lg p-2" placeholder="व्यक्ति या संस्था का पूरा नाम">
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">बुकिंग दिनांक / लेन-देन दिनांक *</label>
+            <input type="date" id="ie_date" required class="w-full border rounded-lg p-2">
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">रसीद फोटो / PDF अपलोड करें</label>
+            <input type="file" id="ie_receipt" accept="image/*,.pdf" class="w-full border rounded-lg p-1.5 text-xs">
+          </div>
+          <div class="md:col-span-2">
+            <label class="block font-semibold mb-1">बुकिंग कार्य / विवरण (जैसे: विवाह कार्यक्रम, सगाई, बैठक आदि)</label>
+            <input type="text" id="ie_desc" class="w-full border rounded-lg p-2" placeholder="उदा. सुपुत्र विवाह कार्यक्रम हेतु 2 दिन बुकिंग">
+          </div>
+          <div class="flex items-end">
+            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-lg">
+              प्रविष्टि सुरक्षित करें
+            </button>
+          </div>
+        </form>
+      </div>
+
       <!-- परिवार सत्यापन, सदस्य जोड़ने एवं बकाया राशि दर्ज करने का पैनल -->
       <div class="bg-white p-5 rounded-xl shadow-sm border no-print">
         <div class="flex flex-wrap justify-between items-center mb-3 gap-2">
@@ -479,59 +573,6 @@
         </div>
       </div>
 
-      <!-- सचिव द्वारा नई आय-व्यय / दान प्रविष्टि और रसीद अपलोड -->
-      <div class="bg-white p-5 rounded-xl shadow-sm border no-print">
-        <h3 class="text-lg font-bold text-slate-800 mb-1">➕ नई आय / दान / व्यय प्रविष्टि एवं रसीद अपलोड</h3>
-        <p class="text-xs text-slate-500 mb-3">नोट: श्रेणी में <b>"दान एवं चंदा"</b> चुनने पर दानदाता का नाम स्वतः <b>दानदाता सूची</b> टैब में भी जुड़ जाएगा।</p>
-        <form id="financeEntryForm" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-          <div>
-            <label class="block font-semibold mb-1">लेन-देन का प्रकार *</label>
-            <select id="ie_type" required class="w-full border rounded-lg p-2">
-              <option value="income">आय (जमा राशि / दान)</option>
-              <option value="expense">व्यय (खर्च राशि)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block font-semibold mb-1">श्रेणी *</label>
-            <select id="ie_category" required class="w-full border rounded-lg p-2">
-              <option value="दान एवं चंदा">दान एवं चंदा (दानदाता सूची में दिखेगा)</option>
-              <option value="सदस्यता शुल्क">सदस्यता शुल्क</option>
-              <option value="परिवार पंजीयन शुल्क">परिवार पंजीयन शुल्क</option>
-              <option value="सामाजिक कार्यक्रम">सामाजिक कार्यक्रम</option>
-              <option value="विवाह सम्मेलन">विवाह सम्मेलन</option>
-              <option value="शिक्षा एवं गरीब सहायता">शिक्षा एवं गरीब सहायता</option>
-              <option value="भवन निर्माण">भवन निर्माण</option>
-              <option value="अन्य">अन्य</option>
-            </select>
-          </div>
-          <div>
-            <label class="block font-semibold mb-1">राशि (₹) *</label>
-            <input type="number" id="ie_amount" required min="1" class="w-full border rounded-lg p-2" placeholder="उदा. 5100">
-          </div>
-          <div>
-            <label class="block font-semibold mb-1">किससे प्राप्त / दानदाता का नाम *</label>
-            <input type="text" id="ie_party" required class="w-full border rounded-lg p-2" placeholder="दानदाता या संस्था का पूरा नाम">
-          </div>
-          <div>
-            <label class="block font-semibold mb-1">दिनांक *</label>
-            <input type="date" id="ie_date" required class="w-full border rounded-lg p-2">
-          </div>
-          <div>
-            <label class="block font-semibold mb-1">रसीद फोटो / PDF अपलोड करें</label>
-            <input type="file" id="ie_receipt" accept="image/*,.pdf" class="w-full border rounded-lg p-1.5 text-xs">
-          </div>
-          <div class="md:col-span-2">
-            <label class="block font-semibold mb-1">विवरण / ग्राम का नाम</label>
-            <input type="text" id="ie_desc" class="w-full border rounded-lg p-2" placeholder="उदा. ग्राम दौड़वा - मंदिर निर्माण हेतु दान">
-          </div>
-          <div class="flex items-end">
-            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-lg">
-              प्रविष्टि सुरक्षित करें
-            </button>
-          </div>
-        </form>
-      </div>
-
       <!-- सार्वजनिक सूचना जारी करें -->
       <div class="bg-white p-5 rounded-xl shadow-sm border no-print">
         <h3 class="text-lg font-bold text-slate-800 mb-3">📢 नई सार्वजनिक सूचना जारी करें</h3>
@@ -567,7 +608,7 @@
 
       <!-- अध्यक्ष स्वीकृति पैनल -->
       <div class="bg-white p-5 rounded-xl shadow-sm border no-print">
-        <h3 class="text-lg font-bold text-slate-800 mb-3">✅ आय-व्यय स्वीकृति एवं प्रबंधन (अध्यक्ष अधिकार)</h3>
+        <h3 class="text-lg font-bold text-slate-800 mb-3">✅ आय-व्यय / धर्मशाला बुकिंग स्वीकृति एवं प्रबंधन (अध्यक्ष अधिकार)</h3>
         <div class="overflow-x-auto">
           <table class="w-full text-sm text-left border-collapse">
             <thead class="bg-slate-100">
@@ -855,13 +896,16 @@
       await loadOfficeBearers();
 
       const { data: fin } = await sb.from('income_expense').select('*').eq('approval_status', 'approved').order('transaction_date', { ascending: false });
-      let inc = 0, exp = 0, totalDonation = 0;
+      let inc = 0, exp = 0, totalDonation = 0, totalDharmashala = 0;
       const finBody = document.getElementById('public-finance-table');
       const donorsBody = document.getElementById('public-donors-table');
+      const dharmashalaBody = document.getElementById('public-dharmashala-table');
       finBody.innerHTML = '';
       donorsBody.innerHTML = '';
+      dharmashalaBody.innerHTML = '';
 
       let donorSerial = 1;
+      let dharmashalaSerial = 1;
 
       (fin || []).forEach(row => {
         if (row.entry_type === 'income') inc += Number(row.amount);
@@ -881,7 +925,23 @@
             </td>
           </tr>`;
 
-        // यदि आय की श्रेणी "दान एवं चंदा" है तो अलग दानदाता सूची में भी जोड़ें
+        // धर्मशाला किराया / बुकिंग सूची में जोड़ें
+        if (row.entry_type === 'income' && row.category === 'धर्मशाला किराया / बुकिंग') {
+          totalDharmashala += Number(row.amount);
+          dharmashalaBody.innerHTML += `
+            <tr class="border-b hover:bg-teal-50/40">
+              <td class="p-3 border">${dharmashalaSerial++}</td>
+              <td class="p-3 border font-semibold text-teal-800">${row.transaction_date}</td>
+              <td class="p-3 border font-bold text-slate-800">${row.person_or_party}</td>
+              <td class="p-3 border">${row.description || 'धर्मशाला बुकिंग'}</td>
+              <td class="p-3 border font-extrabold text-emerald-700">₹${Number(row.amount).toLocaleString('en-IN')}</td>
+              <td class="p-3 border">
+                ${row.receipt_url ? `<a href="${row.receipt_url}" target="_blank" class="text-blue-600 underline font-semibold">रसीद देखें</a>` : '-'}
+              </td>
+            </tr>`;
+        }
+
+        // दानदाता सूची में जोड़ें
         if (row.entry_type === 'income' && row.category === 'दान एवं चंदा') {
           totalDonation += Number(row.amount);
           donorsBody.innerHTML += `
@@ -897,6 +957,11 @@
             </tr>`;
         }
       });
+
+      if (dharmashalaSerial === 1) {
+        dharmashalaBody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-500">अभी कोई स्वीकृत धर्मशाला बुकिंग प्रविष्टि दर्ज नहीं है।</td></tr>`;
+      }
+      document.getElementById('total-dharmashala-amount').innerText = '₹' + totalDharmashala.toLocaleString('en-IN');
 
       if (donorSerial === 1) {
         donorsBody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-500">अभी कोई स्वीकृत दान प्रविष्टि दर्ज नहीं है।</td></tr>`;
@@ -965,7 +1030,6 @@
           </div>`;
       });
 
-      // बकायादार सूची भरें
       const duesFamilies = (allFamilies || []).filter(f => Number(f.due_amount || 0) > 0);
       const duesBody = document.getElementById('public-dues-table');
       duesBody.innerHTML = '';
@@ -1074,7 +1138,7 @@
           <tr class="border-b">
             <td class="p-2 border">${row.transaction_date}</td>
             <td class="p-2 border">${row.entry_type === 'income' ? 'आय' : 'व्यय'}</td>
-            <td class="p-2 border">${row.category} - ${row.person_or_party}</td>
+            <td class="p-2 border"><b>${row.category}</b> - ${row.person_or_party} ${row.description ? '(' + row.description + ')' : ''}</td>
             <td class="p-2 border font-bold">₹${row.amount}</td>
             <td class="p-2 border">
               <span class="px-2 py-0.5 rounded text-xs ${row.approval_status === 'approved' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
