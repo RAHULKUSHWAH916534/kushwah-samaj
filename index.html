@@ -13,6 +13,7 @@
 
     @media print {
       body * { visibility: hidden; }
+
       body.print-census #censusPrintArea,
       body.print-census #censusPrintArea * { visibility: visible; }
       body.print-census #censusPrintArea {
@@ -33,6 +34,19 @@
         width: 100%;
         background: white;
         padding: 15px;
+      }
+
+      body.print-noc #nocPrintArea,
+      body.print-noc #nocPrintArea * { visibility: visible; }
+      body.print-noc #nocPrintArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white;
+        padding: 20px;
+        border: 2px solid #b45309 !important;
+        box-shadow: none !important;
       }
 
       .no-print { display: none !important; }
@@ -61,6 +75,7 @@
     <nav class="bg-white text-slate-700 border-b overflow-x-auto">
       <div class="max-w-6xl mx-auto px-2 flex space-x-1 md:space-x-2 text-sm whitespace-nowrap">
         <button onclick="showTab('home')" id="nav-home" class="px-3 py-3 tab-active">मुख्य पृष्ठ</button>
+        <button onclick="showTab('noc')" id="nav-noc" class="px-3 py-3 text-indigo-700 font-semibold">अनापत्ति प्रमाण पत्र</button>
         <button onclick="showTab('finance')" id="nav-finance" class="px-3 py-3">आय-व्यय एवं रसीद</button>
         <button onclick="showTab('dharmashala')" id="nav-dharmashala" class="px-3 py-3 text-teal-700 font-semibold">धर्मशाला बुकिंग</button>
         <button onclick="showTab('donors')" id="nav-donors" class="px-3 py-3 text-amber-700 font-semibold">दानदाता सूची</button>
@@ -107,7 +122,11 @@
       </div>
 
       <!-- त्वरित सुविधाएं -->
-      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <button onclick="showTab('noc')" class="bg-indigo-50 hover:bg-indigo-100 border border-indigo-300 p-3.5 rounded-xl text-center">
+          <div class="text-2xl mb-1">📜</div>
+          <div class="font-bold text-indigo-900 text-xs">अनापत्ति प्रमाण पत्र</div>
+        </button>
         <button onclick="showTab('register')" class="bg-orange-50 hover:bg-orange-100 border border-orange-200 p-3.5 rounded-xl text-center">
           <div class="text-2xl mb-1">👨‍👩‍👧‍👦</div>
           <div class="font-bold text-orange-800 text-xs">नया परिवार पंजीयन</div>
@@ -132,7 +151,7 @@
           <div class="text-2xl mb-1">📢</div>
           <div class="font-bold text-blue-800 text-xs">सार्वजनिक सूचनाएं</div>
         </button>
-        <button onclick="showTab('census')" class="bg-purple-50 hover:bg-purple-100 border border-purple-200 p-3.5 rounded-xl text-center col-span-2 md:col-span-1">
+        <button onclick="showTab('census')" class="bg-purple-50 hover:bg-purple-100 border border-purple-200 p-3.5 rounded-xl text-center">
           <div class="text-2xl mb-1">📊</div>
           <div class="font-bold text-purple-800 text-xs">जनगणना आंकड़े</div>
         </button>
@@ -142,6 +161,162 @@
       <div class="bg-white p-5 rounded-xl shadow-sm border">
         <h2 class="text-lg font-bold text-slate-800 mb-3 border-b pb-2">📌 नवीनतम सार्वजनिक सूचनाएं</h2>
         <div id="home-notices-list" class="space-y-3 text-sm">लोड हो रहा है...</div>
+      </div>
+    </section>
+
+    <!-- 1B. अनापत्ति प्रमाण पत्र (NOC आवेदन व लेटरपैड PDF) -->
+    <section id="tab-noc" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 no-print">
+        <!-- बायां बॉक्स: पब्लिक आवेदन फॉर्म -->
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-indigo-200">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+            <div>
+              <h2 class="text-xl font-bold text-indigo-900">📜 अनापत्ति प्रमाण पत्र आवेदन</h2>
+              <p class="text-xs text-slate-500">अपना नाम, पिता का नाम और पुत्र/पुत्री का नाम भरकर आवेदन करें।</p>
+            </div>
+            <span class="text-[11px] bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full font-semibold">
+              🌐 हिंदी टाइपिंग चालू
+            </span>
+          </div>
+
+          <form id="nocForm" class="space-y-3.5 text-sm">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-semibold mb-1">आवेदक का नाम (श्री) *</label>
+                <input type="text" id="noc_applicant" required class="hindi-type w-full border rounded-lg p-2.5" placeholder="उदा. रामप्रसाद कुशवाह">
+              </div>
+              <div>
+                <label class="block font-semibold mb-1">पिता का नाम *</label>
+                <input type="text" id="noc_father" required class="hindi-type w-full border rounded-lg p-2.5" placeholder="उदा. सुखलाल कुशवाह">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-semibold mb-1">पुत्र या पुत्री चुनें *</label>
+                <select id="noc_relation" required class="w-full border rounded-lg p-2.5">
+                  <option value="पुत्र">पुत्र</option>
+                  <option value="पुत्री">पुत्री</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold mb-1">पुत्र / पुत्री का पूरा नाम *</label>
+                <input type="text" id="noc_child" required class="hindi-type w-full border rounded-lg p-2.5" placeholder="पुत्र या पुत्री का नाम">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div>
+                <label class="block font-semibold mb-1">ग्राम *</label>
+                <input type="text" id="noc_village" required value="दौड़वा" class="hindi-type w-full border rounded-lg p-2.5">
+              </div>
+              <div>
+                <label class="block font-semibold mb-1">तहसील *</label>
+                <input type="text" id="noc_tehsil" required value="भीकनगांव" class="hindi-type w-full border rounded-lg p-2.5">
+              </div>
+              <div>
+                <label class="block font-semibold mb-1">जिला *</label>
+                <input type="text" id="noc_district" required value="खरगोन" class="hindi-type w-full border rounded-lg p-2.5">
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-semibold mb-1">मोबाइल नंबर (स्वीकृति के बाद PDF खोजने हेतु) *</label>
+              <input type="tel" id="noc_mobile" required pattern="[0-9]{10}" class="w-full border rounded-lg p-2.5" placeholder="10 अंकों का मोबाइल नंबर">
+            </div>
+
+            <button type="submit" class="w-full bg-indigo-700 hover:bg-indigo-800 text-white font-bold py-3 rounded-lg shadow">
+              अनापत्ति प्रमाण पत्र आवेदन जमा करें
+            </button>
+          </form>
+
+          <div id="nocSubmitResult" class="hidden mt-4 p-3.5 bg-emerald-50 border border-emerald-300 rounded-xl text-xs text-emerald-900"></div>
+        </div>
+
+        <!-- दायां बॉक्स: मोबाइल नंबर से स्वीकृत प्रमाण पत्र PDF डाउनलोड -->
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-emerald-200 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div>
+              <h3 class="text-lg font-bold text-emerald-900">📥 स्वीकृत अनापत्ति प्रमाण पत्र (PDF) डाउनलोड करें</h3>
+              <p class="text-xs text-slate-500">आवेदन में दिया गया मोबाइल नंबर लिखकर खोजें। लॉगिन से स्वीकृति मिलते ही यहाँ से लेटरपैड PDF डाउनलोड/प्रिंट हो जाएगा।</p>
+            </div>
+
+            <div class="flex gap-2">
+              <input type="tel" id="nocSearchMobile" maxlength="10" class="w-full border rounded-lg p-2.5 text-sm" placeholder="10 अंकों का मोबाइल नंबर डालें...">
+              <button type="button" onclick="searchPublicNoc()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-lg text-sm whitespace-nowrap">
+                🔍 खोजें
+              </button>
+            </div>
+
+            <div id="nocSearchResults" class="space-y-3 text-sm">
+              <p class="text-xs text-slate-400 italic">मोबाइल नंबर डालकर "खोजें" बटन दबाएं।</p>
+            </div>
+          </div>
+
+          <div class="mt-6 p-3.5 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900">
+            <b>नोट:</b> प्रमाण पत्र अध्यक्ष / सचिव लॉगिन से स्वीकृत होने के बाद ही आधिकारिक लेटरपैड PDF डाउनलोड के लिए उपलब्ध होगा।
+          </div>
+        </div>
+      </div>
+
+      <!-- लेटरपैड प्रिंट / PDF प्रीव्यू बॉक्स -->
+      <div id="nocPrintArea" class="bg-white p-8 rounded-xl shadow-md border-2 border-orange-700 max-w-3xl mx-auto">
+        <div class="border-b-4 border-double border-orange-700 pb-4 mb-6 text-center">
+          <div class="flex items-center justify-center gap-3 mb-1">
+            <div class="w-12 h-12 rounded-full bg-orange-600 text-white flex items-center justify-center font-extrabold text-xl border-2 border-amber-300 shadow">
+              ॐ
+            </div>
+            <div>
+              <h2 class="text-xl md:text-2xl font-extrabold text-orange-800 tracking-wide">
+                क्षत्रिय कुशवाह समाज पूर्व निमाड़ खंडवा
+              </h2>
+              <p class="text-sm md:text-base font-bold text-slate-800">
+                ग्राम इकाई दौड़वा, तहसील भीकनगांव, जिला खरगोन (म.प्र.)
+              </p>
+            </div>
+          </div>
+          <div class="flex justify-between text-xs font-semibold text-slate-600 mt-3 pt-2 border-t border-orange-200">
+            <span>प्रमाण पत्र क्रमांक: <strong id="lp-cert-no">KSD-NOC-001</strong></span>
+            <span>दिनांक: <strong id="lp-date">--/--/----</strong></span>
+          </div>
+        </div>
+
+        <div class="text-center my-5">
+          <span class="inline-block border-b-2 border-slate-900 text-xl font-extrabold tracking-wider px-4 pb-1 text-slate-900">
+            अनापत्ति प्रमाण पत्र
+          </span>
+        </div>
+
+        <div class="text-base md:text-lg leading-loose text-justify text-slate-900 space-y-5 px-2 my-6">
+          <p class="indent-10">
+            प्रमाणित किया जाता है कि श्री <strong id="lp-applicant" class="underline decoration-dotted px-2">........................................</strong>
+            पिता <strong id="lp-father" class="underline decoration-dotted px-2">........................................</strong>
+            के <strong id="lp-relation">पुत्र / पुत्री</strong> <strong id="lp-child" class="underline decoration-dotted px-2">........................................</strong>
+            जाति पिछड़ा वर्ग, उपजाति काछी, निवासी ग्राम <strong id="lp-village">दौड़वा</strong>, तहसील <strong id="lp-tehsil">भीकनगांव</strong>, जिला <strong id="lp-district">खरगोन</strong>
+            के मूल निवासी होकर यह ग्राम दौड़वा में कुशवाह समाज पंच से जुड़े हुए हैं एवं यह किसी भी सामाजिक प्रतिबंध से बंधित नहीं हैं व समाज का किसी भी प्रकार से कोई बकाया इन पर शेष नहीं है। साथ ही उपरोक्त लिखित <strong id="lp-relation-2">पुत्र / पुत्री</strong>
+            <strong id="lp-child-2" class="underline decoration-dotted px-2">........................................</strong> पूर्व से अविवाहित हैं।
+          </p>
+          <p class="indent-10 font-semibold">
+            प्रार्थी के मांगने पर यह प्रमाण पत्र दिया गया सो सही।
+          </p>
+        </div>
+
+        <div class="mt-16 pt-8 flex justify-between items-end text-sm font-bold text-slate-800 px-4">
+          <div class="text-center">
+            <div class="border-t border-slate-600 w-44 pt-1">हस्ताक्षर सचिव</div>
+            <div class="text-xs font-normal text-slate-600" id="lp-sign-sachiv">कुशवाह समाज ग्राम इकाई दौड़वा</div>
+          </div>
+          <div class="text-center">
+            <div class="border-t border-slate-600 w-48 pt-1">हस्ताक्षर एवं मुहर अध्यक्ष</div>
+            <div class="text-xs font-normal text-slate-600" id="lp-sign-adhyaksh">कुशवाह समाज ग्राम इकाई दौड़वा</div>
+          </div>
+        </div>
+
+        <div class="mt-6 text-center no-print border-t pt-4">
+          <button type="button" onclick="printNocLetterhead()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-6 py-2.5 rounded-lg text-sm shadow">
+            🖨️ यह लेटरपैड PDF सेव करें / प्रिंट निकालें
+          </button>
+        </div>
       </div>
     </section>
 
@@ -435,6 +610,28 @@
         </div>
       </div>
 
+      <!-- अनापत्ति प्रमाण पत्र (NOC) आवेदन स्वीकृति एवं लेटरपैड PDF पैनल -->
+      <div class="bg-white p-5 rounded-xl shadow-sm border border-indigo-300 no-print">
+        <h3 class="text-lg font-bold text-indigo-900 mb-1">📜 अनापत्ति प्रमाण पत्र (NOC) आवेदन प्रबंधन एवं स्वीकृति</h3>
+        <p class="text-xs text-slate-500 mb-3">पब्लिक द्वारा किए गए आवेदन यहाँ दिखेंगे। <b>"स्वीकृत करें"</b> दबाते ही आवेदक अपने मोबाइल नंबर से और आप यहीं से लेटरपैड PDF डाउनलोड कर सकेंगे।</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead class="bg-indigo-50 text-indigo-950">
+              <tr>
+                <th class="p-2 border">क्रमांक / दिनांक</th>
+                <th class="p-2 border">आवेदक (श्री)</th>
+                <th class="p-2 border">पिता का नाम</th>
+                <th class="p-2 border">पुत्र / पुत्री का नाम</th>
+                <th class="p-2 border">निवासी / मोबाइल</th>
+                <th class="p-2 border">स्थिति</th>
+                <th class="p-2 border">कार्रवाई (स्वीकृति / PDF)</th>
+              </tr>
+            </thead>
+            <tbody id="admin-noc-table"></tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- अध्यक्ष एवं सचिव की सार्वजनिक फोटो, नाम और मोबाइल नंबर अपडेट करने का पैनल -->
       <div class="bg-white p-5 rounded-xl shadow-sm border border-amber-300 no-print">
         <h3 class="text-lg font-bold text-amber-900 mb-1">🪪 अध्यक्ष एवं सचिव का सार्वजनिक प्रोफाइल (फोटो, नाम व मोबाइल नंबर)</h3>
@@ -537,7 +734,7 @@
         </form>
       </div>
 
-      <!-- अध्यक्ष स्वीकृति एवं सुधार पैनल (आय-व्यय / दान / धर्मशाला बुकिंग Edit & Delete सहित) -->
+      <!-- अध्यक्ष स्वीकृति एवं सुधार पैनल -->
       <div class="bg-white p-5 rounded-xl shadow-sm border no-print">
         <h3 class="text-lg font-bold text-slate-800 mb-1">✅ आय-व्यय / दान / धर्मशाला बुकिंग स्वीकृति एवं सुधार पैनल</h3>
         <p class="text-xs text-slate-500 mb-3">किसी भी गलत प्रविष्टि को सुधारने के लिए <b>"✏️ सुधारें"</b> बटन दबाएं।</p>
@@ -844,11 +1041,10 @@
     let currentProfile = null;
     let cachedAdminFamilies = [];
     let cachedAdminFinance = [];
+    let cachedNocApps = [];
     let officeBearersMap = {};
 
-    // ==============================================================
-    // Google Input Tools हिंदी टाइपिंग (English -> हिंदी देवनागरी)
-    // ==============================================================
+    // Google Input Tools हिंदी टाइपिंग
     async function transliterateWordToHindi(englishWord) {
       if (!/^[a-zA-Z]+$/.test(englishWord)) return englishWord;
       try {
@@ -1020,12 +1216,16 @@
           document.getElementById('ob_adhyaksh_mobile').value = officeBearersMap['adhyaksh'].mobile || '';
           const signA = document.getElementById('cb-sign-adhyaksh');
           if (signA && officeBearersMap['adhyaksh'].full_name) signA.innerText = officeBearersMap['adhyaksh'].full_name;
+          const lpSignA = document.getElementById('lp-sign-adhyaksh');
+          if (lpSignA && officeBearersMap['adhyaksh'].full_name) lpSignA.innerText = officeBearersMap['adhyaksh'].full_name + ' (अध्यक्ष)';
         }
         if (officeBearersMap['sachiv']) {
           document.getElementById('ob_sachiv_name').value = officeBearersMap['sachiv'].full_name || '';
           document.getElementById('ob_sachiv_mobile').value = officeBearersMap['sachiv'].mobile || '';
           const signS = document.getElementById('cb-sign-sachiv');
           if (signS && officeBearersMap['sachiv'].full_name) signS.innerText = officeBearersMap['sachiv'].full_name;
+          const lpSignS = document.getElementById('lp-sign-sachiv');
+          if (lpSignS && officeBearersMap['sachiv'].full_name) lpSignS.innerText = officeBearersMap['sachiv'].full_name + ' (सचिव)';
         }
       } catch (e) {
         grid.innerHTML = '<div class="text-xs text-slate-500">पदाधिकारी विवरण लोड नहीं हो सका।</div>';
@@ -1071,6 +1271,129 @@
         fileInput.value = '';
         loadOfficeBearers();
       }
+    }
+
+    // अनापत्ति प्रमाण पत्र (NOC) आवेदन व लेटरपैड PDF फंक्शन
+    document.getElementById('nocForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const certCode = 'KSD-NOC-' + Math.floor(1000 + Math.random() * 9000);
+      const payload = {
+        cert_no: certCode,
+        applicant_name: document.getElementById('noc_applicant').value.trim(),
+        father_name: document.getElementById('noc_father').value.trim(),
+        relation_type: document.getElementById('noc_relation').value,
+        child_name: document.getElementById('noc_child').value.trim(),
+        village: document.getElementById('noc_village').value.trim(),
+        tehsil: document.getElementById('noc_tehsil').value.trim(),
+        district: document.getElementById('noc_district').value.trim(),
+        mobile: document.getElementById('noc_mobile').value.trim(),
+        status: 'pending'
+      };
+
+      const { error } = await sb.from('noc_applications').insert([payload]);
+      if (error) {
+        alert('त्रुटि: ' + error.message);
+      } else {
+        const resBox = document.getElementById('nocSubmitResult');
+        resBox.classList.remove('hidden');
+        resBox.innerHTML = `
+          <p class="font-bold text-sm text-emerald-800">✅ आपका अनापत्ति प्रमाण पत्र आवेदन जमा हो गया है!</p>
+          <p class="mt-1">आवेदन क्रमांक: <b>${certCode}</b> | मोबाइल: <b>${payload.mobile}</b></p>
+          <p class="mt-1">अध्यक्ष / सचिव द्वारा स्वीकृति मिलते ही दाईं तरफ अपने मोबाइल नंबर से खोजकर लेटरपैड PDF डाउनलोड कर सकेंगे।</p>`;
+        document.getElementById('nocSearchMobile').value = payload.mobile;
+        e.target.reset();
+        document.getElementById('noc_village').value = 'दौड़वा';
+        document.getElementById('noc_tehsil').value = 'भीकनगांव';
+        document.getElementById('noc_district').value = 'खरगोन';
+        if (currentUser) loadAdminData();
+      }
+    });
+
+    async function searchPublicNoc() {
+      const mob = document.getElementById('nocSearchMobile').value.trim();
+      const resDiv = document.getElementById('nocSearchResults');
+      if (!mob || mob.length < 10) {
+        alert('कृपया 10 अंकों का सही मोबाइल नंबर दर्ज करें।');
+        return;
+      }
+
+      resDiv.innerHTML = '<p class="text-xs text-slate-500">खोजा जा रहा है...</p>';
+      const { data: apps, error } = await sb.from('noc_applications').select('*').eq('mobile', mob).order('created_at', { ascending: false });
+
+      if (error || !apps || apps.length === 0) {
+        resDiv.innerHTML = '<p class="text-xs text-rose-600 font-semibold">इस मोबाइल नंबर पर कोई आवेदन नहीं मिला।</p>';
+        return;
+      }
+
+      resDiv.innerHTML = '';
+      apps.forEach(item => {
+        const isApproved = item.status === 'approved';
+        const safeData = encodeURIComponent(JSON.stringify(item));
+        resDiv.innerHTML += `
+          <div class="p-3 rounded-xl border ${isApproved ? 'bg-emerald-50 border-emerald-300' : 'bg-amber-50 border-amber-300'}">
+            <div class="flex justify-between items-center text-xs mb-1">
+              <span class="font-bold">${item.cert_no || 'NOC'}</span>
+              <span class="px-2 py-0.5 rounded font-bold ${isApproved ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-white'}">
+                ${isApproved ? '✅ स्वीकृत (Approved)' : '⏳ स्वीकृति लंबित'}
+              </span>
+            </div>
+            <p class="text-xs text-slate-700">श्री <b>${item.applicant_name}</b> पिता <b>${item.father_name}</b> (${item.relation_type}: <b>${item.child_name}</b>)</p>
+            ${isApproved
+              ? `<button type="button" onclick="fillAndPrintNocFromEncoded('${safeData}')" class="mt-2 w-full bg-indigo-700 hover:bg-indigo-800 text-white font-bold py-2 rounded-lg text-xs shadow">
+                  📄 लेटरपैड PDF डाउनलोड / प्रिंट करें
+                </button>`
+              : `<p class="text-[11px] text-amber-800 mt-1">पदाधिकारी लॉगिन से स्वीकृति मिलते ही यहाँ PDF डाउनलोड बटन आ जाएगा।</p>`}
+          </div>`;
+      });
+    }
+
+    function fillAndPrintNocFromEncoded(encodedStr) {
+      const item = JSON.parse(decodeURIComponent(encodedStr));
+      fillAndPrintNoc(item);
+    }
+
+    function fillAndPrintNoc(item) {
+      document.getElementById('lp-cert-no').innerText = item.cert_no || 'KSD-NOC';
+      document.getElementById('lp-date').innerText = new Date(item.created_at).toLocaleDateString('hi-IN');
+      document.getElementById('lp-applicant').innerText = item.applicant_name;
+      document.getElementById('lp-father').innerText = item.father_name;
+      document.getElementById('lp-relation').innerText = item.relation_type;
+      document.getElementById('lp-relation-2').innerText = item.relation_type;
+      document.getElementById('lp-child').innerText = item.child_name;
+      document.getElementById('lp-child-2').innerText = item.child_name;
+      document.getElementById('lp-village').innerText = item.village || 'दौड़वा';
+      document.getElementById('lp-tehsil').innerText = item.tehsil || 'भीकनगांव';
+      document.getElementById('lp-district').innerText = item.district || 'खरगोन';
+
+      showTab('noc');
+      setTimeout(() => {
+        printNocLetterhead();
+      }, 300);
+    }
+
+    function printNocLetterhead() {
+      document.body.classList.remove('print-census', 'print-cashbook');
+      document.body.classList.add('print-noc');
+      const el = document.getElementById('nocPrintArea');
+      el.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        window.print();
+      }, 300);
+    }
+
+    async function approveNoc(id) {
+      const { error } = await sb.from('noc_applications').update({ status: 'approved' }).eq('id', id);
+      if (error) alert('त्रुटि: ' + error.message);
+      else {
+        alert('अनापत्ति प्रमाण पत्र स्वीकृत कर दिया गया है! अब लेटरपैड PDF डाउनलोड किया जा सकता है।');
+        loadAdminData();
+      }
+    }
+
+    async function deleteNoc(id) {
+      if (!confirm('क्या आप इस आवेदन को हटाना चाहते हैं?')) return;
+      const { error } = await sb.from('noc_applications').delete().eq('id', id);
+      if (!error) loadAdminData();
     }
 
     async function loadPublicData() {
@@ -1344,6 +1667,42 @@
     }
 
     async function loadAdminData() {
+      // 1. NOC आवेदन लोड करें
+      const { data: nocList } = await sb.from('noc_applications').select('*').order('created_at', { ascending: false });
+      cachedNocApps = nocList || [];
+      const nocBody = document.getElementById('admin-noc-table');
+      if (nocBody) {
+        nocBody.innerHTML = '';
+        if (cachedNocApps.length === 0) {
+          nocBody.innerHTML = `<tr><td colspan="7" class="p-3 border text-center text-slate-400">अभी कोई अनापत्ति प्रमाण पत्र आवेदन नहीं आया है।</td></tr>`;
+        } else {
+          cachedNocApps.forEach(item => {
+            const isApp = item.status === 'approved';
+            const safeData = encodeURIComponent(JSON.stringify(item));
+            nocBody.innerHTML += `
+              <tr class="border-b align-top">
+                <td class="p-2 border text-xs"><b>${item.cert_no || '-'}</b><br>${item.created_at.slice(0, 10)}</td>
+                <td class="p-2 border font-semibold">श्री ${item.applicant_name}</td>
+                <td class="p-2 border">${item.father_name}</td>
+                <td class="p-2 border">${item.relation_type}: <b>${item.child_name}</b></td>
+                <td class="p-2 border text-xs">${item.village}, ${item.tehsil}<br>📞 <b>${item.mobile}</b></td>
+                <td class="p-2 border">
+                  <span class="px-2 py-0.5 rounded text-xs font-bold ${isApp ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                    ${isApp ? 'स्वीकृत' : 'लंबित'}
+                  </span>
+                </td>
+                <td class="p-2 border space-y-1">
+                  ${!isApp
+                    ? `<button onclick="approveNoc('${item.id}')" class="block w-full bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded text-xs font-bold">✅ स्वीकृत करें</button>`
+                    : `<button onclick="fillAndPrintNocFromEncoded('${safeData}')" class="block w-full bg-indigo-700 hover:bg-indigo-800 text-white px-2.5 py-1 rounded text-xs font-bold">🖨️ लेटरपैड PDF</button>`}
+                  <button onclick="deleteNoc('${item.id}')" class="block w-full bg-rose-100 hover:bg-rose-200 text-rose-800 px-2.5 py-1 rounded text-xs font-bold">🗑️ हटाएं</button>
+                </td>
+              </tr>`;
+          });
+        }
+      }
+
+      // 2. आय-व्यय लोड करें
       const { data: allFin } = await sb.from('income_expense').select('*').order('created_at', { ascending: false });
       cachedAdminFinance = allFin || [];
       const adminFinBody = document.getElementById('admin-finance-table');
@@ -1375,6 +1734,7 @@
           </tr>`;
       });
 
+      // 3. परिवार व जनगणना लोड करें
       const { data: allFam } = await sb.from('families').select('*').order('unique_family_id', { ascending: true });
       cachedAdminFamilies = allFam || [];
 
@@ -1446,7 +1806,6 @@
         `दिनांक: ${todayStr} | कुल परिवार: ${cachedAdminFamilies.length} | कुल जनगणना सदस्य: ${totalAllMembers} (आधिकारिक प्रति)`;
     }
 
-    // गलत आय / व्यय / दान / बुकिंग सुधारने का मोडल
     function openEditFinanceModal(index) {
       const row = cachedAdminFinance[index];
       if (!row) return;
@@ -1638,7 +1997,7 @@
     }
 
     function openCensusPdfView() {
-      document.body.classList.remove('print-cashbook');
+      document.body.classList.remove('print-cashbook', 'print-noc');
       document.body.classList.add('print-census');
       const printEl = document.getElementById('censusPrintArea');
       printEl.scrollIntoView({ behavior: 'smooth' });
@@ -1648,7 +2007,7 @@
     }
 
     function openCashbookPdfView() {
-      document.body.classList.remove('print-census');
+      document.body.classList.remove('print-census', 'print-noc');
       document.body.classList.add('print-cashbook');
       const printEl = document.getElementById('cashbookPrintArea');
       printEl.scrollIntoView({ behavior: 'smooth' });
