@@ -271,8 +271,15 @@
     <!-- 3. परिवार पंजीयन (FAMILY REGISTRATION) -->
     <section id="tab-register" class="hidden max-w-3xl mx-auto">
       <div class="bg-white p-6 rounded-xl shadow-sm border">
-        <h2 class="text-xl font-bold text-orange-700 mb-1">नया परिवार पंजीयन फॉर्म</h2>
-        <p class="text-xs text-slate-500 mb-4">मुखिया के साथ-साथ परिवार के सभी सदस्यों का विवरण जोड़ें।</p>
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+          <div>
+            <h2 class="text-xl font-bold text-orange-700">नया परिवार पंजीयन फॉर्म</h2>
+            <p class="text-xs text-slate-500">मुखिया के साथ-साथ परिवार के सभी सदस्यों का विवरण जोड़ें।</p>
+          </div>
+          <span class="text-[11px] bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-full font-semibold">
+            🌐 हिंदी टाइपिंग चालू (English में लिखकर Space दबाएं)
+          </span>
+        </div>
 
         <form id="familyForm" class="space-y-4 text-sm">
           <div class="bg-slate-50 p-4 rounded-xl border space-y-3">
@@ -280,11 +287,11 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label class="block font-semibold mb-1">मुखिया का पूरा नाम *</label>
-                <input type="text" id="f_mukhiya" required class="w-full border rounded-lg p-2.5 bg-white" placeholder="उदा. रामप्रसाद कुशवाहा">
+                <input type="text" id="f_mukhiya" required class="hindi-type w-full border rounded-lg p-2.5 bg-white" placeholder="उदा. Ramprasad Kushwaha + Space">
               </div>
               <div>
                 <label class="block font-semibold mb-1">पिता का नाम *</label>
-                <input type="text" id="f_father" required class="w-full border rounded-lg p-2.5 bg-white" placeholder="पिता का नाम">
+                <input type="text" id="f_father" required class="hindi-type w-full border rounded-lg p-2.5 bg-white" placeholder="पिता का नाम">
               </div>
             </div>
 
@@ -301,11 +308,11 @@
               </div>
               <div>
                 <label class="block font-semibold mb-1">तहसील *</label>
-                <input type="text" id="f_tehsil" required class="w-full border rounded-lg p-2.5 bg-white" placeholder="उदा. भीकनगांव">
+                <input type="text" id="f_tehsil" required class="hindi-type w-full border rounded-lg p-2.5 bg-white" placeholder="उदा. Bhikangaon + Space">
               </div>
               <div>
                 <label class="block font-semibold mb-1">ग्राम / शहर *</label>
-                <input type="text" id="f_village" required class="w-full border rounded-lg p-2.5 bg-white" placeholder="उदा. दौड़वा">
+                <input type="text" id="f_village" required class="hindi-type w-full border rounded-lg p-2.5 bg-white" placeholder="उदा. Doudwa + Space">
               </div>
             </div>
 
@@ -415,6 +422,7 @@
         <div>
           <span class="text-xs font-bold uppercase px-2 py-0.5 bg-orange-600 text-white rounded" id="adminRoleBadge">पदाधिकारी</span>
           <h2 class="text-lg font-bold text-slate-800 mt-1" id="adminWelcome">स्वागत है</h2>
+          <p class="text-[11px] text-emerald-700 font-semibold mt-0.5">🌐 सभी हिंदी नाम व विवरण बॉक्स में English टाइप करके Space दबाने पर अपने आप हिंदी बनेगी।</p>
         </div>
         <div class="flex flex-wrap gap-2">
           <button onclick="openCashbookPdfView()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-2 rounded-lg text-xs font-bold shadow">
@@ -436,7 +444,7 @@
             <h4 class="font-bold text-orange-800">अध्यक्ष महोदय का विवरण</h4>
             <div>
               <label class="block text-xs font-semibold mb-1">अध्यक्ष का पूरा नाम *</label>
-              <input type="text" id="ob_adhyaksh_name" class="w-full border rounded-lg p-2 bg-white" placeholder="अध्यक्ष का नाम लिखें">
+              <input type="text" id="ob_adhyaksh_name" class="hindi-type w-full border rounded-lg p-2 bg-white" placeholder="अध्यक्ष का नाम लिखें">
             </div>
             <div>
               <label class="block text-xs font-semibold mb-1">अध्यक्ष का मोबाइल नंबर *</label>
@@ -455,7 +463,7 @@
             <h4 class="font-bold text-blue-800">सचिव महोदय का विवरण</h4>
             <div>
               <label class="block text-xs font-semibold mb-1">सचिव का पूरा नाम *</label>
-              <input type="text" id="ob_sachiv_name" class="w-full border rounded-lg p-2 bg-white" placeholder="सचिव का नाम लिखें">
+              <input type="text" id="ob_sachiv_name" class="hindi-type w-full border rounded-lg p-2 bg-white" placeholder="सचिव का नाम लिखें">
             </div>
             <div>
               <label class="block text-xs font-semibold mb-1">सचिव का मोबाइल नंबर *</label>
@@ -506,8 +514,8 @@
             <input type="number" id="ie_amount" required min="1" class="w-full border rounded-lg p-2" placeholder="उदा. 5100">
           </div>
           <div>
-            <label class="block font-semibold mb-1">बुकिंग करने वाले / दानदाता का नाम *</label>
-            <input type="text" id="ie_party" required class="w-full border rounded-lg p-2" placeholder="व्यक्ति या संस्था का पूरा नाम">
+            <label class="block font-semibold mb-1">बुकिंग करने वाले / दानदाता / भुगतान का नाम *</label>
+            <input type="text" id="ie_party" required class="hindi-type w-full border rounded-lg p-2" placeholder="व्यक्ति या संस्था का पूरा नाम">
           </div>
           <div>
             <label class="block font-semibold mb-1">बुकिंग दिनांक / लेन-देन दिनांक *</label>
@@ -519,7 +527,7 @@
           </div>
           <div class="md:col-span-2">
             <label class="block font-semibold mb-1">बुकिंग कार्य / विवरण (जैसे: विवाह कार्यक्रम, सगाई, बैठक आदि)</label>
-            <input type="text" id="ie_desc" class="w-full border rounded-lg p-2" placeholder="उदा. सुपुत्र विवाह कार्यक्रम हेतु 2 दिन बुकिंग">
+            <input type="text" id="ie_desc" class="hindi-type w-full border rounded-lg p-2" placeholder="उदा. सुपुत्र विवाह कार्यक्रम हेतु 2 दिन बुकिंग">
           </div>
           <div class="flex items-end">
             <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-lg">
@@ -529,19 +537,20 @@
         </form>
       </div>
 
-      <!-- अध्यक्ष स्वीकृति पैनल -->
+      <!-- अध्यक्ष स्वीकृति एवं सुधार पैनल (आय-व्यय / दान / धर्मशाला बुकिंग Edit & Delete सहित) -->
       <div class="bg-white p-5 rounded-xl shadow-sm border no-print">
-        <h3 class="text-lg font-bold text-slate-800 mb-3">✅ आय-व्यय / धर्मशाला बुकिंग स्वीकृति एवं प्रबंधन (अध्यक्ष अधिकार)</h3>
+        <h3 class="text-lg font-bold text-slate-800 mb-1">✅ आय-व्यय / दान / धर्मशाला बुकिंग स्वीकृति एवं सुधार पैनल</h3>
+        <p class="text-xs text-slate-500 mb-3">किसी भी गलत प्रविष्टि को सुधारने के लिए <b>"✏️ सुधारें"</b> बटन दबाएं।</p>
         <div class="overflow-x-auto">
           <table class="w-full text-sm text-left border-collapse">
             <thead class="bg-slate-100">
               <tr>
                 <th class="p-2 border">दिनांक</th>
                 <th class="p-2 border">प्रकार</th>
-                <th class="p-2 border">विवरण</th>
+                <th class="p-2 border">श्रेणी व विवरण</th>
                 <th class="p-2 border">राशि</th>
                 <th class="p-2 border">स्थिति</th>
-                <th class="p-2 border">कार्रवाई</th>
+                <th class="p-2 border">कार्रवाई (स्वीकृति / सुधार)</th>
               </tr>
             </thead>
             <tbody id="admin-finance-table"></tbody>
@@ -678,7 +687,7 @@
           </div>
           <div>
             <label class="block font-semibold mb-1">शीर्षक *</label>
-            <input type="text" id="n_title" required class="w-full border rounded-lg p-2" placeholder="सूचना का शीर्षक">
+            <input type="text" id="n_title" required class="hindi-type w-full border rounded-lg p-2" placeholder="सूचना का शीर्षक">
           </div>
           <div>
             <label class="block font-semibold mb-1">कार्यक्रम दिनांक (यदि हो)</label>
@@ -686,7 +695,7 @@
           </div>
           <div class="md:col-span-3">
             <label class="block font-semibold mb-1">पूरा संदेश *</label>
-            <textarea id="n_content" required rows="2" class="w-full border rounded-lg p-2" placeholder="सूचना का पूरा विवरण यहाँ लिखें..."></textarea>
+            <textarea id="n_content" required rows="2" class="hindi-type w-full border rounded-lg p-2" placeholder="सूचना का पूरा विवरण यहाँ लिखें..."></textarea>
           </div>
           <div>
             <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-5 py-2 rounded-lg">
@@ -715,7 +724,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm bg-slate-50 p-3 rounded-xl border">
         <div>
           <label class="block text-xs font-semibold mb-1">मुखिया का नाम</label>
-          <input type="text" id="edit_mukhiya" class="w-full border rounded p-2 bg-white">
+          <input type="text" id="edit_mukhiya" class="hindi-type w-full border rounded p-2 bg-white">
         </div>
         <div>
           <label class="block text-xs font-semibold mb-1">मोबाइल नंबर</label>
@@ -758,13 +767,69 @@
         </div>
         <div>
           <label class="block font-semibold mb-1">बकाया का विवरण / कारण *</label>
-          <input type="text" id="due_note_input" class="w-full border rounded-lg p-2.5" placeholder="उदा. वार्षिक सदस्यता शुल्क / चंदा शेष">
+          <input type="text" id="due_note_input" class="hindi-type w-full border rounded-lg p-2.5" placeholder="उदा. वार्षिक सदस्यता शुल्क / चंदा शेष">
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-3 border-t">
         <button type="button" onclick="closeDueModal()" class="px-4 py-2 rounded-lg border text-sm font-semibold">रद्द करें</button>
         <button type="button" onclick="saveFamilyDue()" class="bg-rose-600 hover:bg-rose-700 text-white px-5 py-2 rounded-lg text-sm font-bold shadow">
           💾 बकाया सुरक्षित करें
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- पॉप-अप मोडल 3: गलत दान / धर्मशाला बुकिंग / आय / व्यय प्रविष्टि सुधारने हेतु -->
+  <div id="editFinanceModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex justify-between items-center border-b pb-2">
+        <h3 class="text-lg font-bold text-blue-800">✏️ आय / व्यय / दान / बुकिंग प्रविष्टि सुधारें</h3>
+        <button onclick="closeFinanceEditModal()" class="text-slate-500 hover:text-slate-800 text-xl font-bold px-2">✕</button>
+      </div>
+      <input type="hidden" id="ef_id">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+        <div>
+          <label class="block font-semibold mb-1">लेन-देन का प्रकार *</label>
+          <select id="ef_type" class="w-full border rounded-lg p-2">
+            <option value="income">आय (जमा / दान / बुकिंग)</option>
+            <option value="expense">व्यय (खर्च)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">श्रेणी *</label>
+          <select id="ef_category" class="w-full border rounded-lg p-2">
+            <option value="धर्मशाला किराया / बुकिंग">धर्मशाला किराया / बुकिंग</option>
+            <option value="दान एवं चंदा">दान एवं चंदा</option>
+            <option value="सदस्यता शुल्क">सदस्यता शुल्क</option>
+            <option value="परिवार पंजीयन शुल्क">परिवार पंजीयन शुल्क</option>
+            <option value="सामाजिक कार्यक्रम">सामाजिक कार्यक्रम</option>
+            <option value="विवाह सम्मेलन">विवाह सम्मेलन</option>
+            <option value="शिक्षा एवं गरीब सहायता">शिक्षा एवं गरीब सहायता</option>
+            <option value="भवन निर्माण">भवन निर्माण</option>
+            <option value="अन्य">अन्य</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">राशि (₹) *</label>
+          <input type="number" id="ef_amount" min="1" required class="w-full border rounded-lg p-2">
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">दिनांक *</label>
+          <input type="date" id="ef_date" required class="w-full border rounded-lg p-2">
+        </div>
+        <div class="md:col-span-2">
+          <label class="block font-semibold mb-1">व्यक्ति / दानदाता / बुकिंग करने वाले का नाम *</label>
+          <input type="text" id="ef_party" required class="hindi-type w-full border rounded-lg p-2">
+        </div>
+        <div class="md:col-span-2">
+          <label class="block font-semibold mb-1">विवरण / कार्य</label>
+          <input type="text" id="ef_desc" class="hindi-type w-full border rounded-lg p-2">
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-3 border-t">
+        <button type="button" onclick="closeFinanceEditModal()" class="px-4 py-2 rounded-lg border text-sm font-semibold">रद्द करें</button>
+        <button type="button" onclick="saveEditedFinance()" class="bg-blue-700 hover:bg-blue-800 text-white px-5 py-2 rounded-lg text-sm font-bold shadow">
+          💾 सुधार सुरक्षित करें
         </button>
       </div>
     </div>
@@ -778,7 +843,49 @@
     let currentUser = null;
     let currentProfile = null;
     let cachedAdminFamilies = [];
+    let cachedAdminFinance = [];
     let officeBearersMap = {};
+
+    // ==============================================================
+    // Google Input Tools हिंदी टाइपिंग (English -> हिंदी देवनागरी)
+    // ==============================================================
+    async function transliterateWordToHindi(englishWord) {
+      if (!/^[a-zA-Z]+$/.test(englishWord)) return englishWord;
+      try {
+        const url = `https://inputtools.google.com/request?text=${encodeURIComponent(englishWord)}&itc=hi-t-i0-und&num=1&cp=0&cs=1&ie=utf-8&oe=utf-8`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data && data[0] === 'SUCCESS' && data[1] && data[1][0] && data[1][0][1] && data[1][0][1][0]) {
+          return data[1][0][1][0];
+        }
+      } catch (e) {
+        console.warn('Hindi transliteration fallback:', e);
+      }
+      return englishWord;
+    }
+
+    document.addEventListener('keydown', async (e) => {
+      const target = e.target;
+      if (!target || !target.classList || !target.classList.contains('hindi-type')) return;
+
+      if (e.key === ' ' || e.key === 'Enter') {
+        const cursorPos = target.selectionStart;
+        const val = target.value;
+        const textBefore = val.slice(0, cursorPos);
+        const match = textBefore.match(/([a-zA-Z]+)$/);
+
+        if (match) {
+          const engWord = match[1];
+          const hindiWord = await transliterateWordToHindi(engWord);
+          if (hindiWord && hindiWord !== engWord) {
+            const newBefore = textBefore.slice(0, -engWord.length) + hindiWord;
+            const textAfter = val.slice(cursorPos);
+            target.value = newBefore + textAfter;
+            target.selectionStart = target.selectionEnd = newBefore.length;
+          }
+        }
+      }
+    });
 
     function showTab(tabName) {
       document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
@@ -798,7 +905,7 @@
       row.className = 'member-row grid grid-cols-1 md:grid-cols-12 gap-2 bg-white p-2.5 rounded-lg border border-orange-200 items-center';
       row.innerHTML = `
         <div class="md:col-span-4">
-          <input type="text" required placeholder="सदस्य का पूरा नाम *" class="m-name w-full border rounded p-2 text-xs">
+          <input type="text" required placeholder="सदस्य का पूरा नाम *" class="hindi-type m-name w-full border rounded p-2 text-xs">
         </div>
         <div class="md:col-span-3">
           <select class="m-relation w-full border rounded p-2 text-xs">
@@ -1044,7 +1151,6 @@
       document.getElementById('stat-expense').innerText = '₹' + exp.toLocaleString('en-IN');
       document.getElementById('stat-balance').innerText = '₹' + (inc - exp).toLocaleString('en-IN');
 
-      // कैश बुक (Cash Book) तालिका तैयार करें (तिथि के बढ़ते क्रम में Running Balance सहित)
       const cbSorted = [...(fin || [])].sort((a, b) => a.transaction_date.localeCompare(b.transaction_date));
       const cbBody = document.getElementById('cashbook-pdf-table');
       if (cbBody) {
@@ -1239,25 +1345,32 @@
 
     async function loadAdminData() {
       const { data: allFin } = await sb.from('income_expense').select('*').order('created_at', { ascending: false });
+      cachedAdminFinance = allFin || [];
       const adminFinBody = document.getElementById('admin-finance-table');
       adminFinBody.innerHTML = '';
 
-      (allFin || []).forEach(row => {
+      cachedAdminFinance.forEach((row, idx) => {
         adminFinBody.innerHTML += `
-          <tr class="border-b">
-            <td class="p-2 border">${row.transaction_date}</td>
-            <td class="p-2 border">${row.entry_type === 'income' ? 'आय' : 'व्यय'}</td>
-            <td class="p-2 border"><b>${row.category}</b> - ${row.person_or_party} ${row.description ? '(' + row.description + ')' : ''}</td>
-            <td class="p-2 border font-bold">₹${row.amount}</td>
+          <tr class="border-b align-top">
+            <td class="p-2 border whitespace-nowrap">${row.transaction_date}</td>
+            <td class="p-2 border font-semibold ${row.entry_type === 'income' ? 'text-emerald-700' : 'text-rose-700'}">${row.entry_type === 'income' ? 'आय' : 'व्यय'}</td>
+            <td class="p-2 border"><b>${row.category}</b><br>${row.person_or_party} ${row.description ? '<span class="text-xs text-slate-500">(' + row.description + ')</span>' : ''}</td>
+            <td class="p-2 border font-bold">₹${Number(row.amount).toLocaleString('en-IN')}</td>
             <td class="p-2 border">
               <span class="px-2 py-0.5 rounded text-xs ${row.approval_status === 'approved' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
                 ${row.approval_status === 'approved' ? 'स्वीकृत' : 'लंबित (Pending)'}
               </span>
             </td>
-            <td class="p-2 border">
+            <td class="p-2 border space-y-1">
               ${currentProfile.role === 'adhyaksh' && row.approval_status === 'pending'
-                ? `<button onclick="approveFinance('${row.id}')" class="bg-emerald-600 text-white px-2.5 py-1 rounded text-xs font-bold">स्वीकृत करें</button>`
-                : '-'}
+                ? `<button onclick="approveFinance('${row.id}')" class="block w-full bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded text-xs font-bold">✅ स्वीकृत करें</button>`
+                : ''}
+              <button onclick="openEditFinanceModal(${idx})" class="block w-full bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1 rounded text-xs font-bold">
+                ✏️ सुधारें
+              </button>
+              <button onclick="deleteFinanceEntry('${row.id}')" class="block w-full bg-rose-100 hover:bg-rose-200 text-rose-800 px-2.5 py-1 rounded text-xs font-bold">
+                🗑️ हटाएं
+              </button>
             </td>
           </tr>`;
       });
@@ -1333,6 +1446,63 @@
         `दिनांक: ${todayStr} | कुल परिवार: ${cachedAdminFamilies.length} | कुल जनगणना सदस्य: ${totalAllMembers} (आधिकारिक प्रति)`;
     }
 
+    // गलत आय / व्यय / दान / बुकिंग सुधारने का मोडल
+    function openEditFinanceModal(index) {
+      const row = cachedAdminFinance[index];
+      if (!row) return;
+      document.getElementById('ef_id').value = row.id;
+      document.getElementById('ef_type').value = row.entry_type;
+      document.getElementById('ef_category').value = row.category;
+      document.getElementById('ef_amount').value = row.amount;
+      document.getElementById('ef_date').value = row.transaction_date;
+      document.getElementById('ef_party').value = row.person_or_party || '';
+      document.getElementById('ef_desc').value = row.description || '';
+      document.getElementById('editFinanceModal').classList.remove('hidden');
+    }
+
+    function closeFinanceEditModal() {
+      document.getElementById('editFinanceModal').classList.add('hidden');
+    }
+
+    async function saveEditedFinance() {
+      const id = document.getElementById('ef_id').value;
+      const updated = {
+        entry_type: document.getElementById('ef_type').value,
+        category: document.getElementById('ef_category').value,
+        amount: parseFloat(document.getElementById('ef_amount').value),
+        transaction_date: document.getElementById('ef_date').value,
+        person_or_party: document.getElementById('ef_party').value.trim(),
+        description: document.getElementById('ef_desc').value.trim()
+      };
+
+      if (!updated.person_or_party || isNaN(updated.amount) || updated.amount <= 0) {
+        alert('कृपया सही नाम और राशि दर्ज करें।');
+        return;
+      }
+
+      const { error } = await sb.from('income_expense').update(updated).eq('id', id);
+      if (error) {
+        alert('त्रुटि: ' + error.message);
+      } else {
+        alert('प्रविष्टि सफलतापूर्वक सुधारी गई!');
+        closeFinanceEditModal();
+        loadAdminData();
+        loadPublicData();
+      }
+    }
+
+    async function deleteFinanceEntry(id) {
+      if (!confirm('क्या आप वाकई इस गलत प्रविष्टि को स्थायी रूप से हटाना चाहते हैं?')) return;
+      const { error } = await sb.from('income_expense').delete().eq('id', id);
+      if (error) {
+        alert('त्रुटि: ' + error.message);
+      } else {
+        alert('प्रविष्टि हटा दी गई।');
+        loadAdminData();
+        loadPublicData();
+      }
+    }
+
     function openDueModal(index) {
       const f = cachedAdminFamilies[index];
       if (!f) return;
@@ -1402,7 +1572,7 @@
 
       row.innerHTML = `
         <div class="md:col-span-4">
-          <input type="text" placeholder="सदस्य का नाम *" value="${member.name || ''}" class="mm-name w-full border rounded p-1.5 text-xs bg-white">
+          <input type="text" placeholder="सदस्य का नाम *" value="${member.name || ''}" class="hindi-type mm-name w-full border rounded p-1.5 text-xs bg-white">
         </div>
         <div class="md:col-span-3">
           <select class="mm-relation w-full border rounded p-1.5 text-xs bg-white">${relOptions}</select>
