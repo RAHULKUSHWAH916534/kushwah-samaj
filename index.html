@@ -13,8 +13,9 @@
 
     @media print {
       body * { visibility: hidden; }
-      #censusPrintArea, #censusPrintArea * { visibility: visible; }
-      #censusPrintArea {
+      body.print-census #censusPrintArea,
+      body.print-census #censusPrintArea * { visibility: visible; }
+      body.print-census #censusPrintArea {
         position: absolute;
         left: 0;
         top: 0;
@@ -22,6 +23,18 @@
         background: white;
         padding: 15px;
       }
+
+      body.print-cashbook #cashbookPrintArea,
+      body.print-cashbook #cashbookPrintArea * { visibility: visible; }
+      body.print-cashbook #cashbookPrintArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white;
+        padding: 15px;
+      }
+
       .no-print { display: none !important; }
       table { page-break-inside: auto; }
       tr { page-break-inside: avoid; page-break-after: auto; }
@@ -403,9 +416,12 @@
           <span class="text-xs font-bold uppercase px-2 py-0.5 bg-orange-600 text-white rounded" id="adminRoleBadge">पदाधिकारी</span>
           <h2 class="text-lg font-bold text-slate-800 mt-1" id="adminWelcome">स्वागत है</h2>
         </div>
-        <div class="flex gap-2">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="openCashbookPdfView()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-2 rounded-lg text-xs font-bold shadow">
+            📒 कैश बुक (आय-व्यय) PDF प्रिंट निकालें
+          </button>
           <button onclick="openCensusPdfView()" class="bg-indigo-700 hover:bg-indigo-800 text-white px-3.5 py-2 rounded-lg text-xs font-bold shadow">
-            🖨️ जनगणना सदस्य-वार पूरी PDF डाउनलोड / प्रिंट करें
+            🖨️ जनगणना सदस्य-वार PDF प्रिंट निकालें
           </button>
           <button onclick="logoutUser()" class="bg-rose-600 text-white px-3 py-2 rounded-lg text-xs font-bold">लॉगआउट</button>
         </div>
@@ -416,7 +432,6 @@
         <h3 class="text-lg font-bold text-amber-900 mb-1">🪪 अध्यक्ष एवं सचिव का सार्वजनिक प्रोफाइल (फोटो, नाम व मोबाइल नंबर)</h3>
         <p class="text-xs text-slate-500 mb-4">यहाँ से अपडेट की गई जानकारी मुख्य पृष्ठ पर सभी समाजजनों को दिखाई देगी।</p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-          <!-- अध्यक्ष कार्ड -->
           <div class="bg-orange-50/50 p-4 rounded-xl border border-orange-200 space-y-3">
             <h4 class="font-bold text-orange-800">अध्यक्ष महोदय का विवरण</h4>
             <div>
@@ -436,7 +451,6 @@
             </button>
           </div>
 
-          <!-- सचिव कार्ड -->
           <div class="bg-blue-50/50 p-4 rounded-xl border border-blue-200 space-y-3">
             <h4 class="font-bold text-blue-800">सचिव महोदय का विवरण</h4>
             <div>
@@ -515,6 +529,82 @@
         </form>
       </div>
 
+      <!-- अध्यक्ष स्वीकृति पैनल -->
+      <div class="bg-white p-5 rounded-xl shadow-sm border no-print">
+        <h3 class="text-lg font-bold text-slate-800 mb-3">✅ आय-व्यय / धर्मशाला बुकिंग स्वीकृति एवं प्रबंधन (अध्यक्ष अधिकार)</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead class="bg-slate-100">
+              <tr>
+                <th class="p-2 border">दिनांक</th>
+                <th class="p-2 border">प्रकार</th>
+                <th class="p-2 border">विवरण</th>
+                <th class="p-2 border">राशि</th>
+                <th class="p-2 border">स्थिति</th>
+                <th class="p-2 border">कार्रवाई</th>
+              </tr>
+            </thead>
+            <tbody id="admin-finance-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- आधिकारिक रोकड़ बही (CASH BOOK) प्रिंट एवं PDF रजिस्टर -->
+      <div id="cashbookPrintArea" class="bg-white p-6 rounded-xl shadow-sm border border-emerald-300">
+        <div class="flex flex-wrap justify-between items-center border-b-2 border-emerald-700 pb-3 mb-4">
+          <div>
+            <h2 class="text-xl font-bold text-emerald-900">कुशवाह समाज डिजिटल परिवार — आधिकारिक रोकड़ बही (CASH BOOK)</h2>
+            <p class="text-xs text-slate-600" id="cashbookReportMeta">स्वीकृत आय, व्यय एवं शेष राशि का तिथि-वार लेखा विवरण</p>
+          </div>
+          <button onclick="openCashbookPdfView()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded-lg text-xs font-bold shadow no-print">
+            📒 कैश बुक PDF सेव करें / प्रिंट निकालें
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 mb-4 text-xs">
+          <div class="p-2.5 border border-slate-400 bg-emerald-50 rounded">
+            <span class="block text-slate-600">कुल जमा (आय):</span>
+            <strong id="cb-total-income" class="text-sm text-emerald-800">₹0</strong>
+          </div>
+          <div class="p-2.5 border border-slate-400 bg-rose-50 rounded">
+            <span class="block text-slate-600">कुल खर्च (व्यय):</span>
+            <strong id="cb-total-expense" class="text-sm text-rose-800">₹0</strong>
+          </div>
+          <div class="p-2.5 border border-slate-400 bg-blue-50 rounded">
+            <span class="block text-slate-600">अंतिम रोकड़ शेष (Balance):</span>
+            <strong id="cb-closing-balance" class="text-sm text-blue-900">₹0</strong>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse border border-slate-400">
+            <thead class="bg-emerald-100 text-slate-900">
+              <tr>
+                <th class="p-2 border border-slate-400">क्र.</th>
+                <th class="p-2 border border-slate-400">दिनांक</th>
+                <th class="p-2 border border-slate-400">खाता श्रेणी</th>
+                <th class="p-2 border border-slate-400">विवरण (किससे प्राप्त / किसको भुगतान)</th>
+                <th class="p-2 border border-slate-400 text-right">जमा / आय (₹)</th>
+                <th class="p-2 border border-slate-400 text-right">खर्च / व्यय (₹)</th>
+                <th class="p-2 border border-slate-400 text-right">शेष राशि (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="cashbook-pdf-table"></tbody>
+          </table>
+        </div>
+
+        <div class="mt-10 pt-6 flex justify-between text-xs font-bold text-slate-700">
+          <div class="text-center">
+            <div class="border-t border-slate-500 w-40 pt-1">हस्ताक्षर सचिव</div>
+            <div class="text-[11px] font-normal text-slate-500" id="cb-sign-sachiv">कुशवाह समाज</div>
+          </div>
+          <div class="text-center">
+            <div class="border-t border-slate-500 w-40 pt-1">हस्ताक्षर एवं मुहर अध्यक्ष</div>
+            <div class="text-[11px] font-normal text-slate-500" id="cb-sign-adhyaksh">कुशवाह समाज</div>
+          </div>
+        </div>
+      </div>
+
       <!-- परिवार सत्यापन, सदस्य जोड़ने एवं बकाया राशि दर्ज करने का पैनल -->
       <div class="bg-white p-5 rounded-xl shadow-sm border no-print">
         <div class="flex flex-wrap justify-between items-center mb-3 gap-2">
@@ -549,8 +639,8 @@
             <h2 class="text-xl font-bold text-orange-800">कुशवाह समाज डिजिटल परिवार — आधिकारिक जनगणना रजिस्टर</h2>
             <p class="text-xs text-slate-600" id="censusReportMeta">सत्यापित परिवारों एवं सभी सदस्यों की संपूर्ण सूची (मोबाइल नंबर सहित)</p>
           </div>
-          <button onclick="window.print()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg text-xs font-bold shadow no-print">
-            📄 PDF सेव करें / प्रिंट निकालें
+          <button onclick="openCensusPdfView()" class="bg-indigo-700 hover:bg-indigo-800 text-white px-4 py-2 rounded-lg text-xs font-bold shadow no-print">
+            📄 जनगणना PDF सेव करें / प्रिंट निकालें
           </button>
         </div>
 
@@ -604,26 +694,6 @@
             </button>
           </div>
         </form>
-      </div>
-
-      <!-- अध्यक्ष स्वीकृति पैनल -->
-      <div class="bg-white p-5 rounded-xl shadow-sm border no-print">
-        <h3 class="text-lg font-bold text-slate-800 mb-3">✅ आय-व्यय / धर्मशाला बुकिंग स्वीकृति एवं प्रबंधन (अध्यक्ष अधिकार)</h3>
-        <div class="overflow-x-auto">
-          <table class="w-full text-sm text-left border-collapse">
-            <thead class="bg-slate-100">
-              <tr>
-                <th class="p-2 border">दिनांक</th>
-                <th class="p-2 border">प्रकार</th>
-                <th class="p-2 border">विवरण</th>
-                <th class="p-2 border">राशि</th>
-                <th class="p-2 border">स्थिति</th>
-                <th class="p-2 border">कार्रवाई</th>
-              </tr>
-            </thead>
-            <tbody id="admin-finance-table"></tbody>
-          </table>
-        </div>
       </div>
     </section>
 
@@ -841,10 +911,14 @@
         if (officeBearersMap['adhyaksh']) {
           document.getElementById('ob_adhyaksh_name').value = officeBearersMap['adhyaksh'].full_name || '';
           document.getElementById('ob_adhyaksh_mobile').value = officeBearersMap['adhyaksh'].mobile || '';
+          const signA = document.getElementById('cb-sign-adhyaksh');
+          if (signA && officeBearersMap['adhyaksh'].full_name) signA.innerText = officeBearersMap['adhyaksh'].full_name;
         }
         if (officeBearersMap['sachiv']) {
           document.getElementById('ob_sachiv_name').value = officeBearersMap['sachiv'].full_name || '';
           document.getElementById('ob_sachiv_mobile').value = officeBearersMap['sachiv'].mobile || '';
+          const signS = document.getElementById('cb-sign-sachiv');
+          if (signS && officeBearersMap['sachiv'].full_name) signS.innerText = officeBearersMap['sachiv'].full_name;
         }
       } catch (e) {
         grid.innerHTML = '<div class="text-xs text-slate-500">पदाधिकारी विवरण लोड नहीं हो सका।</div>';
@@ -925,7 +999,6 @@
             </td>
           </tr>`;
 
-        // धर्मशाला किराया / बुकिंग सूची में जोड़ें
         if (row.entry_type === 'income' && row.category === 'धर्मशाला किराया / बुकिंग') {
           totalDharmashala += Number(row.amount);
           dharmashalaBody.innerHTML += `
@@ -941,7 +1014,6 @@
             </tr>`;
         }
 
-        // दानदाता सूची में जोड़ें
         if (row.entry_type === 'income' && row.category === 'दान एवं चंदा') {
           totalDonation += Number(row.amount);
           donorsBody.innerHTML += `
@@ -971,6 +1043,43 @@
       document.getElementById('stat-income').innerText = '₹' + inc.toLocaleString('en-IN');
       document.getElementById('stat-expense').innerText = '₹' + exp.toLocaleString('en-IN');
       document.getElementById('stat-balance').innerText = '₹' + (inc - exp).toLocaleString('en-IN');
+
+      // कैश बुक (Cash Book) तालिका तैयार करें (तिथि के बढ़ते क्रम में Running Balance सहित)
+      const cbSorted = [...(fin || [])].sort((a, b) => a.transaction_date.localeCompare(b.transaction_date));
+      const cbBody = document.getElementById('cashbook-pdf-table');
+      if (cbBody) {
+        cbBody.innerHTML = '';
+        let runningBal = 0;
+        let cbSerial = 1;
+
+        if (cbSorted.length === 0) {
+          cbBody.innerHTML = `<tr><td colspan="7" class="p-3 border border-slate-400 text-center text-slate-500">अभी कोई स्वीकृत आय-व्यय प्रविष्टि नहीं है।</td></tr>`;
+        } else {
+          cbSorted.forEach(row => {
+            const amt = Number(row.amount || 0);
+            const isInc = row.entry_type === 'income';
+            if (isInc) runningBal += amt;
+            else runningBal -= amt;
+
+            cbBody.innerHTML += `
+              <tr>
+                <td class="p-1.5 border border-slate-400">${cbSerial++}</td>
+                <td class="p-1.5 border border-slate-400 whitespace-nowrap">${row.transaction_date}</td>
+                <td class="p-1.5 border border-slate-400">${row.category}</td>
+                <td class="p-1.5 border border-slate-400">${row.person_or_party}${row.description ? ' — ' + row.description : ''}</td>
+                <td class="p-1.5 border border-slate-400 text-right font-semibold text-emerald-800">${isInc ? '₹' + amt.toLocaleString('en-IN') : '-'}</td>
+                <td class="p-1.5 border border-slate-400 text-right font-semibold text-rose-800">${!isInc ? '₹' + amt.toLocaleString('en-IN') : '-'}</td>
+                <td class="p-1.5 border border-slate-400 text-right font-bold">₹${runningBal.toLocaleString('en-IN')}</td>
+              </tr>`;
+          });
+        }
+
+        document.getElementById('cb-total-income').innerText = '₹' + inc.toLocaleString('en-IN');
+        document.getElementById('cb-total-expense').innerText = '₹' + exp.toLocaleString('en-IN');
+        document.getElementById('cb-closing-balance').innerText = '₹' + (inc - exp).toLocaleString('en-IN');
+        document.getElementById('cashbookReportMeta').innerText =
+          `प्रिंट दिनांक: ${new Date().toLocaleDateString('hi-IN')} | कुल प्रविष्टियां: ${cbSorted.length} (अध्यक्ष द्वारा स्वीकृत आधिकारिक रोकड़ बही)`;
+      }
 
       const { data: notices } = await sb.from('public_notices').select('*').order('created_at', { ascending: false });
       const homeNotices = document.getElementById('home-notices-list');
@@ -1359,7 +1468,19 @@
     }
 
     function openCensusPdfView() {
+      document.body.classList.remove('print-cashbook');
+      document.body.classList.add('print-census');
       const printEl = document.getElementById('censusPrintArea');
+      printEl.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        window.print();
+      }, 300);
+    }
+
+    function openCashbookPdfView() {
+      document.body.classList.remove('print-census');
+      document.body.classList.add('print-cashbook');
+      const printEl = document.getElementById('cashbookPrintArea');
       printEl.scrollIntoView({ behavior: 'smooth' });
       setTimeout(() => {
         window.print();
