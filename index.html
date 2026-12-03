@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kushwah Samaj Digital Parivar | आधिकारिक पोर्टल</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans Devanagari', sans-serif; background-color: #f8fafc; }
+    .tab-active { border-bottom: 3px solid #ea580c; color: #ea580c; font-weight: 700; }
+  </style>
+</head>
+<body class="text-slate-800">
+
+  <!-- हेडर -->
+  <header class="bg-gradient-to-r from-orange-600 to-amber-600 text-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+      <div>
+        <h1 class="text-xl md:text-2xl font-bold tracking-wide">कुशवाह समाज डिजिटल परिवार</h1>
+        <p class="text-xs text-orange-100">Kushwah Samaj Digital Parivar • आधिकारिक प्रबंधन पोर्टल</p>
+      </div>
+      <div id="authSection">
+        <button onclick="showTab('login')" class="bg-white text-orange-700 px-3 py-1.5 rounded-lg text-sm font-bold shadow hover:bg-orange-50">
+          अध्यक्ष / सचिव लॉगिन
+        </button>
+      </div>
+    </div>
+
+    <!-- मुख्य नेविगेशन मेन्यू -->
+    <nav class="bg-white text-slate-700 border-b overflow-x-auto">
+      <div class="max-w-6xl mx-auto px-2 flex space-x-1 md:space-x-4 text-sm whitespace-nowrap">
+        <button onclick="showTab('home')" id="nav-home" class="px-3 py-3 tab-active">मुख्य पृष्ठ</button>
+        <button onclick="showTab('finance')" id="nav-finance" class="px-3 py-3">आय-व्यय एवं रसीद</button>
+        <button onclick="showTab('register')" id="nav-register" class="px-3 py-3">परिवार पंजीयन</button>
+        <button onclick="showTab('census')" id="nav-census" class="px-3 py-3">जनगणना रिपोर्ट</button>
+        <button onclick="showTab('notices')" id="nav-notices" class="px-3 py-3">सार्वजनिक सूचना</button>
+        <button onclick="showTab('admin')" id="nav-admin" class="px-3 py-3 hidden text-orange-600 font-bold">पदाधिकारी पैनल</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6">
+
+    <!-- 1. मुख्य पृष्ठ (HOME) -->
+    <section id="tab-home" class="space-y-6">
+      <!-- आर्थिक सारांश कार्ड -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-xl shadow-sm border-l-4 border-emerald-500">
+          <p class="text-sm text-slate-500">कुल स्वीकृत आय</p>
+          <p id="stat-income" class="text-2xl font-bold text-emerald-600 mt-1">₹0</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl shadow-sm border-l-4 border-rose-500">
+          <p class="text-sm text-slate-500">कुल स्वीकृत व्यय</p>
+          <p id="stat-expense" class="text-2xl font-bold text-rose-600 mt-1">₹0</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl shadow-sm border-l-4 border-blue-600">
+          <p class="text-sm text-slate-500">वर्तमान शेष राशि</p>
+          <p id="stat-balance" class="text-2xl font-bold text-blue-700 mt-1">₹0</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl shadow-sm border-l-4 border-orange-500">
+          <p class="text-sm text-slate-500">कुल पंजीकृत परिवार</p>
+          <p id="stat-families" class="text-2xl font-bold text-orange-600 mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- त्वरित सुविधाएं -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <button onclick="showTab('register')" class="bg-orange-50 hover:bg-orange-100 border border-orange-200 p-4 rounded-xl text-center">
+          <div class="text-2xl mb-1">👨‍👩‍👧‍👦</div>
+          <div class="font-bold text-orange-800 text-sm">नया परिवार पंजीयन</div>
+        </button>
+        <button onclick="showTab('finance')" class="bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 p-4 rounded-xl text-center">
+          <div class="text-2xl mb-1">🧾</div>
+          <div class="font-bold text-emerald-800 text-sm">आय-व्यय व रसीद देखें</div>
+        </button>
+        <button onclick="showTab('notices')" class="bg-blue-50 hover:bg-blue-100 border border-blue-200 p-4 rounded-xl text-center">
+          <div class="text-2xl mb-1">📢</div>
+          <div class="font-bold text-blue-800 text-sm">सार्वजनिक सूचनाएं</div>
+        </button>
+        <button onclick="showTab('census')" class="bg-purple-50 hover:bg-purple-100 border border-purple-200 p-4 rounded-xl text-center">
+          <div class="text-2xl mb-1">📊</div>
+          <div class="font-bold text-purple-800 text-sm">जनगणना आंकड़े</div>
+        </button>
+      </div>
+
+      <!-- नवीनतम सार्वजनिक सूचना -->
+      <div class="bg-white p-5 rounded-xl shadow-sm border">
+        <h2 class="text-lg font-bold text-slate-800 mb-3 border-b pb-2">📌 नवीनतम सार्वजनिक सूचनाएं</h2>
+        <div id="home-notices-list" class="space-y-3 text-sm">लोड हो रहा है...</div>
+      </div>
+    </section>
+
+    <!-- 2. सार्वजनिक आय-व्यय एवं रसीद (FINANCE) -->
+    <section id="tab-finance" class="hidden space-y-4">
+      <div class="bg-white p-5 rounded-xl shadow-sm border">
+        <div class="flex flex-col md:flex-row justify-between md:items-center mb-4 gap-2">
+          <div>
+            <h2 class="text-xl font-bold text-slate-800">समाज का सार्वजनिक आय-व्यय विवरण</h2>
+            <p class="text-xs text-slate-500">केवल अध्यक्ष द्वारा स्वीकृत प्रविष्टियां एवं रसीदें ही यहां प्रदर्शित हैं।</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead class="bg-slate-100 text-slate-700">
+              <tr>
+                <th class="p-3 border">दिनांक</th>
+                <th class="p-3 border">प्रकार</th>
+                <th class="p-3 border">श्रेणी</th>
+                <th class="p-3 border">विवरण / नाम</th>
+                <th class="p-3 border">राशि</th>
+                <th class="p-3 border">रसीद</th>
+              </tr>
+            </thead>
+            <tbody id="public-finance-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. परिवार पंजीयन (FAMILY REGISTRATION) -->
+    <section id="tab-register" class="hidden max-w-2xl mx-auto">
+      <div class="bg-white p-6 rounded-xl shadow-sm border">
+        <h2 class="text-xl font-bold text-orange-700 mb-1">नया परिवार पंजीयन फॉर्म</h2>
+        <p class="text-xs text-slate-500 mb-4">पंजीयन के तुरंत बाद आपकी यूनिक परिवार ID (KS-000001) जनरेट हो जाएगी।</p>
+
+        <form id="familyForm" class="space-y-4 text-sm">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block font-semibold mb-1">मुखिया का पूरा नाम *</label>
+              <input type="text" id="f_mukhiya" required class="w-full border rounded-lg p-2.5" placeholder="उदा. रामप्रसाद कुशवाहा">
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">पिता का नाम *</label>
+              <input type="text" id="f_father" required class="w-full border rounded-lg p-2.5" placeholder="पिता का नाम">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block font-semibold mb-1">जिला *</label>
+              <select id="f_district" required class="w-full border rounded-lg p-2.5">
+                <option value="खरगोन">खरगोन</option>
+                <option value="खंडवा">खंडवा</option>
+                <option value="बुरहानपुर">बुरहानपुर</option>
+                <option value="इंदौर">इंदौर</option>
+                <option value="बड़वानी">बड़वानी</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">तहसील *</label>
+              <input type="text" id="f_tehsil" required class="w-full border rounded-lg p-2.5" placeholder="उदा. भीकनगांव">
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">ग्राम / शहर *</label>
+              <input type="text" id="f_village" required class="w-full border rounded-lg p-2.5" placeholder="उदा. दौड़वा">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block font-semibold mb-1">मोबाइल नंबर *</label>
+              <input type="tel" id="f_mobile" required pattern="[0-9]{10}" class="w-full border rounded-lg p-2.5" placeholder="10 अंकों का मोबाइल नंबर">
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">परिवार में कुल सदस्य संख्या *</label>
+              <input type="number" id="f_members" min="1" max="50" value="1" required class="w-full border rounded-lg p-2.5">
+            </div>
+          </div>
+
+          <div class="bg-orange-50 p-3 rounded-lg border border-orange-200">
+            <label class="flex items-start gap-2 cursor-pointer">
+              <input type="checkbox" id="f_consent" class="mt-1">
+              <span class="text-xs text-slate-700">मैं सहमत हूँ कि सत्यापन के बाद मेरे परिवार का नाम एवं ग्राम समाज की सार्वजनिक निर्देशिका में प्रदर्शित किया जा सकता है। (मोबाइल नंबर गोपनीय रहेगा)</span>
+            </label>
+          </div>
+
+          <button type="submit" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 rounded-lg shadow">
+            परिवार पंजीयन जमा करें और यूनिक ID प्राप्त करें
+          </button>
+        </form>
+
+        <div id="familyResult" class="hidden mt-4 p-4 bg-emerald-50 border border-emerald-300 rounded-xl text-center"></div>
+      </div>
+    </section>
+
+    <!-- 4. जनगणना रिपोर्ट (CENSUS) -->
+    <section id="tab-census" class="hidden space-y-4">
+      <div class="bg-white p-5 rounded-xl shadow-sm border">
+        <h2 class="text-xl font-bold text-slate-800 mb-3">जिलेवार परिवार एवं सदस्य जनगणना</h2>
+        <div id="census-summary" class="grid grid-cols-1 md:grid-cols-5 gap-3 mb-6"></div>
+        <h3 class="font-bold text-slate-700 mb-2">सार्वजनिक सहमति प्राप्त सत्यापित परिवार सूची</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead class="bg-slate-100">
+              <tr>
+                <th class="p-2.5 border">यूनिक ID</th>
+                <th class="p-2.5 border">मुखिया का नाम</th>
+                <th class="p-2.5 border">पिता का नाम</th>
+                <th class="p-2.5 border">जिला / तहसील / ग्राम</th>
+                <th class="p-2.5 border">सदस्य</th>
+              </tr>
+            </thead>
+            <tbody id="public-families-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. सार्वजनिक सूचना (NOTICES) -->
+    <section id="tab-notices" class="hidden space-y-4">
+      <div class="bg-white p-5 rounded-xl shadow-sm border">
+        <h2 class="text-xl font-bold text-slate-800 mb-4">समाज की सभी सार्वजनिक सूचनाएं एवं कार्यक्रम</h2>
+        <div id="all-notices-list" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- 6. अध्यक्ष / सचिव लॉगिन (LOGIN) -->
+    <section id="tab-login" class="hidden max-w-md mx-auto">
+      <div class="bg-white p-6 rounded-xl shadow-sm border">
+        <h2 class="text-xl font-bold text-slate-800 mb-1">अधिकृत पदाधिकारी लॉगिन</h2>
+        <p class="text-xs text-slate-500 mb-4">केवल अध्यक्ष, सचिव एवं अधिकृत व्यवस्थापक हेतु</p>
+        <form id="loginForm" class="space-y-4 text-sm">
+          <div>
+            <label class="block font-semibold mb-1">ईमेल ID</label>
+            <input type="email" id="login_email" required class="w-full border rounded-lg p-2.5" placeholder="adhyaksh@kushwahsamaj.in">
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">पासवर्ड</label>
+            <input type="password" id="login_password" required class="w-full border rounded-lg p-2.5" placeholder="••••••••">
+          </div>
+          <button type="submit" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-2.5 rounded-lg">
+            लॉगिन करें
+          </button>
+        </form>
+        <p id="loginError" class="text-rose-600 text-xs mt-3 hidden"></p>
+      </div>
+    </section>
+
+    <!-- 7. पदाधिकारी पैनल (ADMIN PANEL - अध्यक्ष व सचिव) -->
+    <section id="tab-admin" class="hidden space-y-6">
+      <div class="bg-orange-50 border border-orange-200 p-4 rounded-xl flex justify-between items-center">
+        <div>
+          <span class="text-xs font-bold uppercase px-2 py-0.5 bg-orange-600 text-white rounded" id="adminRoleBadge">पदाधिकारी</span>
+          <h2 class="text-lg font-bold text-slate-800 mt-1" id="adminWelcome">स्वागत है</h2>
+        </div>
+        <button onclick="logoutUser()" class="bg-rose-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold">लॉगआउट</button>
+      </div>
+
+      <!-- सचिव द्वारा नई आय-व्यय एंट्री और रसीद अपलोड -->
+      <div class="bg-white p-5 rounded-xl shadow-sm border">
+        <h3 class="text-lg font-bold text-slate-800 mb-3">➕ नई आय / व्यय प्रविष्टि एवं रसीद अपलोड</h3>
+        <form id="financeEntryForm" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div>
+            <label class="block font-semibold mb-1">लेन-देन का प्रकार *</label>
+            <select id="ie_type" required class="w-full border rounded-lg p-2">
+              <option value="income">आय (जमा राशि)</option>
+              <option value="expense">व्यय (खर्च राशि)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">श्रेणी *</label>
+            <select id="ie_category" required class="w-full border rounded-lg p-2">
+              <option value="सदस्यता शुल्क">सदस्यता शुल्क</option>
+              <option value="परिवार पंजीयन शुल्क">परिवार पंजीयन शुल्क</option>
+              <option value="दान एवं चंदा">दान एवं चंदा</option>
+              <option value="सामाजिक कार्यक्रम">सामाजिक कार्यक्रम</option>
+              <option value="विवाह सम्मेलन">विवाह सम्मेलन</option>
+              <option value="शिक्षा एवं गरीब सहायता">शिक्षा एवं गरीब सहायता</option>
+              <option value="भवन निर्माण">भवन निर्माण</option>
+              <option value="अन्य">अन्य</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">राशि (₹) *</label>
+            <input type="number" id="ie_amount" required min="1" class="w-full border rounded-lg p-2" placeholder="उदा. 5100">
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">किससे प्राप्त / किसको दी *</label>
+            <input type="text" id="ie_party" required class="w-full border rounded-lg p-2" placeholder="व्यक्ति या संस्था का नाम">
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">दिनांक *</label>
+            <input type="date" id="ie_date" required class="w-full border rounded-lg p-2">
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">रसीद फोटो / PDF अपलोड करें</label>
+            <input type="file" id="ie_receipt" accept="image/*,.pdf" class="w-full border rounded-lg p-1.5 text-xs">
+          </div>
+          <div class="md:col-span-2">
+            <label class="block font-semibold mb-1">विवरण</label>
+            <input type="text" id="ie_desc" class="w-full border rounded-lg p-2" placeholder="अतिरिक्त विवरण लिखें">
+          </div>
+          <div class="flex items-end">
+            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-lg">
+              प्रविष्टि सुरक्षित करें
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- सार्वजनिक सूचना जारी करें -->
+      <div class="bg-white p-5 rounded-xl shadow-sm border">
+        <h3 class="text-lg font-bold text-slate-800 mb-3">📢 नई सार्वजनिक सूचना जारी करें</h3>
+        <form id="noticeEntryForm" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div>
+            <label class="block font-semibold mb-1">सूचना का प्रकार</label>
+            <select id="n_type" class="w-full border rounded-lg p-2">
+              <option value="suchna">सार्वजनिक सूचना</option>
+              <option value="karyakram">आगामी कार्यक्रम</option>
+              <option value="baithak">बैठक सूचना</option>
+              <option value="niyam">नियम एवं निर्णय</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">शीर्षक *</label>
+            <input type="text" id="n_title" required class="w-full border rounded-lg p-2" placeholder="सूचना का शीर्षक">
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">कार्यक्रम दिनांक (यदि हो)</label>
+            <input type="date" id="n_date" class="w-full border rounded-lg p-2">
+          </div>
+          <div class="md:col-span-3">
+            <label class="block font-semibold mb-1">पूरा संदेश *</label>
+            <textarea id="n_content" required rows="2" class="w-full border rounded-lg p-2" placeholder="सूचना का पूरा विवरण यहाँ लिखें..."></textarea>
+          </div>
+          <div>
+            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-5 py-2 rounded-lg">
+              सूचना प्रकाशित करें
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- अध्यक्ष स्वीकृति पैनल (Pending Entries Approval) -->
+      <div class="bg-white p-5 rounded-xl shadow-sm border">
+        <h3 class="text-lg font-bold text-slate-800 mb-3">✅ आय-व्यय स्वीकृति एवं प्रबंधन (अध्यक्ष अधिकार)</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead class="bg-slate-100">
+              <tr>
+                <th class="p-2 border">दिनांक</th>
+                <th class="p-2 border">प्रकार</th>
+                <th class="p-2 border">विवरण</th>
+                <th class="p-2 border">राशि</th>
+                <th class="p-2 border">स्थिति</th>
+                <th class="p-2 border">कार्रवाई</th>
+              </tr>
+            </thead>
+            <tbody id="admin-finance-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- परिवार सत्यापन पैनल -->
+      <div class="bg-white p-5 rounded-xl shadow-sm border">
+        <h3 class="text-lg font-bold text-slate-800 mb-3">👨‍👩‍👧‍👦 पंजीकृत परिवार सत्यापन</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead class="bg-slate-100">
+              <tr>
+                <th class="p-2 border">यूनिक ID</th>
+                <th class="p-2 border">मुखिया</th>
+                <th class="p-2 border">ग्राम / जिला</th>
+                <th class="p-2 border">मोबाइल</th>
+                <th class="p-2 border">स्थिति</th>
+                <th class="p-2 border">कार्रवाई</th>
+              </tr>
+            </thead>
+            <tbody id="admin-families-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==========================================
+    // यहाँ अपनी SUPABASE URL और ANON KEY पेस्ट करें
+    // ==========================================
+    const SUPABASE_URL = 'iitxlewvsellxcrkxreu';
+    const SUPABASE_ANON_KEY = 'ap-northeast-1';
+    // ==========================================
+
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    let currentUser = null;
+    let currentProfile = null;
+
+    function showTab(tabName) {
+      document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
+      document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('tab-active'));
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+      const navBtn = document.getElementById('nav-' + tabName);
+      if (navBtn) navBtn.classList.add('tab-active');
+    }
+
+    async function initApp() {
+      const { data: { session } } = await sb.auth.getSession();
+      if (session) {
+        currentUser = session.user;
+        const { data: prof } = await sb.from('profiles').select('*').eq('id', currentUser.id).single();
+        currentProfile = prof;
+        updateAuthUI();
+      }
+      loadPublicData();
+    }
+
+    function updateAuthUI() {
+      if (currentUser && currentProfile) {
+        document.getElementById('authSection').innerHTML = `
+          <button onclick="showTab('admin')" class="bg-amber-900 text-white px-3 py-1.5 rounded-lg text-xs font-bold">
+            पैनल (${currentProfile.role === 'adhyaksh' ? 'अध्यक्ष' : 'सचिव'})
+          </button>`;
+        document.getElementById('nav-admin').classList.remove('hidden');
+        document.getElementById('adminRoleBadge').innerText = currentProfile.role === 'adhyaksh' ? 'अध्यक्ष लॉगिन' : 'सचिव लॉगिन';
+        document.getElementById('adminWelcome').innerText = `स्वागत है, ${currentProfile.full_name}`;
+        loadAdminData();
+      }
+    }
+
+    async function loadPublicData() {
+      // 1. स्वीकृत आय-व्यय लोड करें
+      const { data: fin } = await sb.from('income_expense').select('*').eq('approval_status', 'approved').order('transaction_date', { ascending: false });
+      let inc = 0, exp = 0;
+      const finBody = document.getElementById('public-finance-table');
+      finBody.innerHTML = '';
+
+      (fin || []).forEach(row => {
+        if (row.entry_type === 'income') inc += Number(row.amount);
+        else exp += Number(row.amount);
+
+        finBody.innerHTML += `
+          <tr class="border-b hover:bg-slate-50">
+            <td class="p-3 border">${row.transaction_date}</td>
+            <td class="p-3 border font-bold ${row.entry_type === 'income' ? 'text-emerald-600' : 'text-rose-600'}">
+              ${row.entry_type === 'income' ? 'आय' : 'व्यय'}
+            </td>
+            <td class="p-3 border">${row.category}</td>
+            <td class="p-3 border">${row.person_or_party} ${row.description ? '(' + row.description + ')' : ''}</td>
+            <td class="p-3 border font-bold">₹${Number(row.amount).toLocaleString('en-IN')}</td>
+            <td class="p-3 border">
+              ${row.receipt_url ? `<a href="${row.receipt_url}" target="_blank" class="text-blue-600 underline font-semibold">रसीद देखें</a>` : '-'}
+            </td>
+          </tr>`;
+      });
+
+      document.getElementById('stat-income').innerText = '₹' + inc.toLocaleString('en-IN');
+      document.getElementById('stat-expense').innerText = '₹' + exp.toLocaleString('en-IN');
+      document.getElementById('stat-balance').innerText = '₹' + (inc - exp).toLocaleString('en-IN');
+
+      // 2. सार्वजनिक सूचनाएं लोड करें
+      const { data: notices } = await sb.from('public_notices').select('*').order('created_at', { ascending: false });
+      const homeNotices = document.getElementById('home-notices-list');
+      const allNotices = document.getElementById('all-notices-list');
+      homeNotices.innerHTML = '';
+      allNotices.innerHTML = '';
+
+      (notices || []).forEach((n, idx) => {
+        const card = `
+          <div class="p-3.5 bg-slate-50 rounded-lg border-l-4 border-orange-500">
+            <div class="flex justify-between text-xs text-slate-500 mb-1">
+              <span class="font-bold text-orange-700">${n.title}</span>
+              <span>${n.event_date || n.created_at.slice(0, 10)}</span>
+            </div>
+            <p class="text-slate-700 text-sm">${n.content}</p>
+          </div>`;
+        if (idx < 3) homeNotices.innerHTML += card;
+        allNotices.innerHTML += card;
+      });
+      if (!notices || notices.length === 0) {
+        homeNotices.innerHTML = '<p class="text-slate-400">अभी कोई सार्वजनिक सूचना नहीं है।</p>';
+        allNotices.innerHTML = '<p class="text-slate-400">अभी कोई सार्वजनिक सूचना नहीं है।</p>';
+      }
+
+      // 3. सत्यापित परिवार व जनगणना लोड करें
+      const { data: fams } = await sb.from('families').select('*').eq('verification_status', 'verified');
+      document.getElementById('stat-families').innerText = (fams || []).length;
+
+      const distCounts = { 'खरगोन': 0, 'खंडवा': 0, 'बुरहानपुर': 0, 'इंदौर': 0, 'बड़वानी': 0 };
+      const famTable = document.getElementById('public-families-table');
+      famTable.innerHTML = '';
+
+      (fams || []).forEach(f => {
+        if (distCounts[f.district] !== undefined) distCounts[f.district]++;
+        if (f.is_public_consent) {
+          famTable.innerHTML += `
+            <tr class="border-b">
+              <td class="p-2.5 border font-bold text-orange-700">${f.unique_family_id}</td>
+              <td class="p-2.5 border">${f.mukhiya_name}</td>
+              <td class="p-2.5 border">${f.father_name}</td>
+              <td class="p-2.5 border">${f.district}, ${f.tehsil}, ${f.village}</td>
+              <td class="p-2.5 border">${f.total_members}</td>
+            </tr>`;
+        }
+      });
+
+      const censusDiv = document.getElementById('census-summary');
+      censusDiv.innerHTML = '';
+      Object.entries(distCounts).forEach(([dist, count]) => {
+        censusDiv.innerHTML += `
+          <div class="bg-orange-50 p-3 rounded-lg border border-orange-200 text-center">
+            <div class="text-xs text-slate-600">${dist}</div>
+            <div class="text-xl font-bold text-orange-700">${count} परिवार</div>
+          </div>`;
+      });
+    }
+
+    // परिवार पंजीयन सबमिट
+    document.getElementById('familyForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        mukhiya_name: document.getElementById('f_mukhiya').value,
+        father_name: document.getElementById('f_father').value,
+        district: document.getElementById('f_district').value,
+        tehsil: document.getElementById('f_tehsil').value,
+        village: document.getElementById('f_village').value,
+        mobile: document.getElementById('f_mobile').value,
+        total_members: parseInt(document.getElementById('f_members').value),
+        is_public_consent: document.getElementById('f_consent').checked
+      };
+      const { data, error } = await sb.from('families').insert([payload]).select().single();
+      if (error) {
+        alert('त्रुटि: ' + error.message);
+      } else {
+        const resDiv = document.getElementById('familyResult');
+        resDiv.classList.remove('hidden');
+        resDiv.innerHTML = `
+          <p class="text-emerald-800 font-bold text-lg">🎉 परिवार पंजीयन सफल रहा!</p>
+          <p class="text-sm mt-1">आपकी यूनिक परिवार ID है:</p>
+          <p class="text-2xl font-extrabold text-orange-700 my-1">${data.unique_family_id}</p>
+          <p class="text-xs text-slate-600">कृपया इस ID को सुरक्षित नोट कर लें। अध्यक्ष/सचिव सत्यापन के बाद यह जनगणना में जुड़ जाएगी।</p>`;
+        e.target.reset();
+      }
+    });
+
+    // लॉगिन
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login_email').value;
+      const password = document.getElementById('login_password').value;
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        const errEl = document.getElementById('loginError');
+        errEl.innerText = 'लॉगिन विफल: ' + error.message;
+        errEl.classList.remove('hidden');
+      } else {
+        location.reload();
+      }
+    });
+
+    async function logoutUser() {
+      await sb.auth.signOut();
+      location.reload();
+    }
+
+    // एडमिन डेटा लोड
+    async function loadAdminData() {
+      const { data: allFin } = await sb.from('income_expense').select('*').order('created_at', { ascending: false });
+      const adminFinBody = document.getElementById('admin-finance-table');
+      adminFinBody.innerHTML = '';
+
+      (allFin || []).forEach(row => {
+        adminFinBody.innerHTML += `
+          <tr class="border-b">
+            <td class="p-2 border">${row.transaction_date}</td>
+            <td class="p-2 border">${row.entry_type === 'income' ? 'आय' : 'व्यय'}</td>
+            <td class="p-2 border">${row.category} - ${row.person_or_party}</td>
+            <td class="p-2 border font-bold">₹${row.amount}</td>
+            <td class="p-2 border">
+              <span class="px-2 py-0.5 rounded text-xs ${row.approval_status === 'approved' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                ${row.approval_status === 'approved' ? 'स्वीकृत' : 'लंबित (Pending)'}
+              </span>
+            </td>
+            <td class="p-2 border">
+              ${currentProfile.role === 'adhyaksh' && row.approval_status === 'pending'
+                ? `<button onclick="approveFinance('${row.id}')" class="bg-emerald-600 text-white px-2.5 py-1 rounded text-xs font-bold">स्वीकृत करें</button>`
+                : '-'}
+            </td>
+          </tr>`;
+      });
+
+      const { data: allFam } = await sb.from('families').select('*').order('created_at', { ascending: false });
+      const adminFamBody = document.getElementById('admin-families-table');
+      adminFamBody.innerHTML = '';
+
+      (allFam || []).forEach(f => {
+        adminFamBody.innerHTML += `
+          <tr class="border-b">
+            <td class="p-2 border font-bold">${f.unique_family_id}</td>
+            <td class="p-2 border">${f.mukhiya_name}</td>
+            <td class="p-2 border">${f.village}, ${f.district}</td>
+            <td class="p-2 border">${f.mobile}</td>
+            <td class="p-2 border">${f.verification_status === 'verified' ? 'सत्यापित' : 'लंबित'}</td>
+            <td class="p-2 border">
+              ${f.verification_status === 'pending'
+                ? `<button onclick="verifyFamily('${f.id}')" class="bg-blue-600 text-white px-2.5 py-1 rounded text-xs font-bold">सत्यापित करें</button>`
+                : '✅'}
+            </td>
+          </tr>`;
+      });
+    }
+
+    // नई आय-व्यय प्रविष्टि + रसीद अपलोड
+    document.getElementById('financeEntryForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      let receiptUrl = null;
+      const fileInput = document.getElementById('ie_receipt');
+      if (fileInput.files.length > 0) {
+        const file = fileInput.files[0];
+        const fileName = `${Date.now()}_${file.name}`;
+        const { data: upData, error: upErr } = await sb.storage.from('receipts').upload(fileName, file);
+        if (!upErr) {
+          const { data: pubUrl } = sb.storage.from('receipts').getPublicUrl(fileName);
+          receiptUrl = pubUrl.publicUrl;
+        }
+      }
+
+      const payload = {
+        entry_type: document.getElementById('ie_type').value,
+        category: document.getElementById('ie_category').value,
+        amount: parseFloat(document.getElementById('ie_amount').value),
+        person_or_party: document.getElementById('ie_party').value,
+        transaction_date: document.getElementById('ie_date').value,
+        description: document.getElementById('ie_desc').value,
+        receipt_url: receiptUrl,
+        entered_by: currentUser.id,
+        approval_status: currentProfile.role === 'adhyaksh' ? 'approved' : 'pending'
+      };
+
+      const { error } = await sb.from('income_expense').insert([payload]);
+      if (error) alert('त्रुटि: ' + error.message);
+      else {
+        alert('प्रविष्टि सुरक्षित हो गई! अध्यक्ष की स्वीकृति के बाद यह सार्वजनिक दिखाई देगी।');
+        e.target.reset();
+        loadAdminData();
+        loadPublicData();
+      }
+    });
+
+    // नई सूचना जारी करना
+    document.getElementById('noticeEntryForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        notice_type: document.getElementById('n_type').value,
+        title: document.getElementById('n_title').value,
+        event_date: document.getElementById('n_date').value || null,
+        content: document.getElementById('n_content').value,
+        issued_by: currentUser.id
+      };
+      const { error } = await sb.from('public_notices').insert([payload]);
+      if (error) alert('त्रुटि: ' + error.message);
+      else {
+        alert('सार्वजनिक सूचना प्रकाशित हो गई!');
+        e.target.reset();
+        loadPublicData();
+      }
+    });
+
+    // अध्यक्ष द्वारा आय-व्यय स्वीकृति
+    async function approveFinance(id) {
+      const { error } = await sb.from('income_expense').update({
+        approval_status: 'approved',
+        approved_by: currentUser.id
+      }).eq('id', id);
+      if (!error) {
+        loadAdminData();
+        loadPublicData();
+      }
+    }
+
+    // परिवार सत्यापन
+    async function verifyFamily(id) {
+      const { error } = await sb.from('families').update({ verification_status: 'verified' }).eq('id', id);
+      if (!error) {
+        loadAdminData();
+        loadPublicData();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
