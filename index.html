@@ -259,24 +259,17 @@
         </div>
       </div>
 
-      <!-- लेटरपैड प्रिंट / PDF प्रीव्यू बॉक्स -->
+      <!-- लेटरपैड प्रिंट / PDF प्रीव्यू बॉक्स (बिना ॐ आइकन, वित्तीय वर्ष क्रमांक सहित) -->
       <div id="nocPrintArea" class="bg-white p-8 rounded-xl shadow-md border-2 border-orange-700 max-w-3xl mx-auto">
         <div class="border-b-4 border-double border-orange-700 pb-4 mb-6 text-center">
-          <div class="flex items-center justify-center gap-3 mb-1">
-            <div class="w-12 h-12 rounded-full bg-orange-600 text-white flex items-center justify-center font-extrabold text-xl border-2 border-amber-300 shadow">
-              ॐ
-            </div>
-            <div>
-              <h2 class="text-xl md:text-2xl font-extrabold text-orange-800 tracking-wide">
-                क्षत्रिय कुशवाह समाज पूर्व निमाड़ खंडवा
-              </h2>
-              <p class="text-sm md:text-base font-bold text-slate-800">
-                ग्राम इकाई दौड़वा, तहसील भीकनगांव, जिला खरगोन (म.प्र.)
-              </p>
-            </div>
-          </div>
-          <div class="flex justify-between text-xs font-semibold text-slate-600 mt-3 pt-2 border-t border-orange-200">
-            <span>प्रमाण पत्र क्रमांक: <strong id="lp-cert-no">KSD-NOC-001</strong></span>
+          <h2 class="text-xl md:text-2xl font-extrabold text-orange-800 tracking-wide">
+            क्षत्रिय कुशवाह समाज पूर्व निमाड़ खंडवा
+          </h2>
+          <p class="text-sm md:text-base font-bold text-slate-800 mt-0.5">
+            ग्राम इकाई दौड़वा, तहसील भीकनगांव, जिला खरगोन (म.प्र.)
+          </p>
+          <div class="flex flex-wrap justify-between text-xs font-semibold text-slate-700 mt-3 pt-2 border-t border-orange-200">
+            <span>प्रमाण पत्र क्रमांक: <strong id="lp-cert-no" class="text-orange-900">KSD-NOC/2026-27/001</strong></span>
             <span>दिनांक: <strong id="lp-date">--/--/----</strong></span>
           </div>
         </div>
@@ -610,10 +603,10 @@
         </div>
       </div>
 
-      <!-- अनापत्ति प्रमाण पत्र (NOC) आवेदन स्वीकृति एवं लेटरपैड PDF पैनल -->
+      <!-- अनापत्ति प्रमाण पत्र (NOC) आवेदन स्वीकृति, सुधार एवं लेटरपैड PDF पैनल -->
       <div class="bg-white p-5 rounded-xl shadow-sm border border-indigo-300 no-print">
-        <h3 class="text-lg font-bold text-indigo-900 mb-1">📜 अनापत्ति प्रमाण पत्र (NOC) आवेदन प्रबंधन एवं स्वीकृति</h3>
-        <p class="text-xs text-slate-500 mb-3">पब्लिक द्वारा किए गए आवेदन यहाँ दिखेंगे। <b>"स्वीकृत करें"</b> दबाते ही आवेदक अपने मोबाइल नंबर से और आप यहीं से लेटरपैड PDF डाउनलोड कर सकेंगे।</p>
+        <h3 class="text-lg font-bold text-indigo-900 mb-1">📜 अनापत्ति प्रमाण पत्र (NOC) आवेदन प्रबंधन, सुधार एवं स्वीकृति</h3>
+        <p class="text-xs text-slate-500 mb-3">आवेदन में किसी भी त्रुटि को सुधारने के लिए <b>"✏️ सुधारें"</b> और प्रमाण पत्र जारी करने के लिए <b>"✅ स्वीकृत करें"</b> दबाएं।</p>
         <div class="overflow-x-auto">
           <table class="w-full text-sm text-left border-collapse">
             <thead class="bg-indigo-50 text-indigo-950">
@@ -624,7 +617,7 @@
                 <th class="p-2 border">पुत्र / पुत्री का नाम</th>
                 <th class="p-2 border">निवासी / मोबाइल</th>
                 <th class="p-2 border">स्थिति</th>
-                <th class="p-2 border">कार्रवाई (स्वीकृति / PDF)</th>
+                <th class="p-2 border">कार्रवाई</th>
               </tr>
             </thead>
             <tbody id="admin-noc-table"></tbody>
@@ -905,6 +898,64 @@
 
   </main>
 
+  <!-- पॉप-अप मोडल 0: अनापत्ति प्रमाण पत्र (NOC) आवेदन में त्रुटि सुधारने हेतु -->
+  <div id="editNocModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex justify-between items-center border-b pb-2">
+        <h3 class="text-lg font-bold text-indigo-900">✏️ अनापत्ति प्रमाण पत्र विवरण सुधारें</h3>
+        <button onclick="closeNocEditModal()" class="text-slate-500 hover:text-slate-800 text-xl font-bold px-2">✕</button>
+      </div>
+      <input type="hidden" id="enoc_id">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+        <div>
+          <label class="block font-semibold mb-1">प्रमाण पत्र क्रमांक</label>
+          <input type="text" id="enoc_cert_no" class="w-full border rounded-lg p-2 bg-slate-50 font-semibold">
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">मोबाइल नंबर *</label>
+          <input type="tel" id="enoc_mobile" required class="w-full border rounded-lg p-2">
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">आवेदक का नाम (श्री) *</label>
+          <input type="text" id="enoc_applicant" required class="hindi-type w-full border rounded-lg p-2">
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">पिता का नाम *</label>
+          <input type="text" id="enoc_father" required class="hindi-type w-full border rounded-lg p-2">
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">पुत्र / पुत्री *</label>
+          <select id="enoc_relation" class="w-full border rounded-lg p-2">
+            <option value="पुत्र">पुत्र</option>
+            <option value="पुत्री">पुत्री</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">पुत्र / पुत्री का नाम *</label>
+          <input type="text" id="enoc_child" required class="hindi-type w-full border rounded-lg p-2">
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">ग्राम *</label>
+          <input type="text" id="enoc_village" required class="hindi-type w-full border rounded-lg p-2">
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">तहसील *</label>
+          <input type="text" id="enoc_tehsil" required class="hindi-type w-full border rounded-lg p-2">
+        </div>
+        <div class="md:col-span-2">
+          <label class="block font-semibold mb-1">जिला *</label>
+          <input type="text" id="enoc_district" required class="hindi-type w-full border rounded-lg p-2">
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-3 border-t">
+        <button type="button" onclick="closeNocEditModal()" class="px-4 py-2 rounded-lg border text-sm font-semibold">रद्द करें</button>
+        <button type="button" onclick="saveEditedNoc()" class="bg-indigo-700 hover:bg-indigo-800 text-white px-5 py-2 rounded-lg text-sm font-bold shadow">
+          💾 सुधार सुरक्षित करें
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- पॉप-अप मोडल 1: पंजीकृत परिवार में सदस्य जोड़ने / संपादित करने हेतु -->
   <div id="editFamilyModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 no-print">
     <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4">
@@ -1043,6 +1094,37 @@
     let cachedAdminFinance = [];
     let cachedNocApps = [];
     let officeBearersMap = {};
+
+    // वित्तीय वर्ष स्ट्रिंग निकालें (जैसे: 2026-27)
+    function getFinancialYearString(dateObj = new Date()) {
+      const year = dateObj.getFullYear();
+      const month = dateObj.getMonth() + 1;
+      if (month >= 4) {
+        return `${year}-${String(year + 1).slice(-2)}`;
+      } else {
+        return `${year - 1}-${String(year).slice(-2)}`;
+      }
+    }
+
+    // वित्तीय वर्ष में लगातार बढ़ने वाला अगला प्रमाण पत्र क्रमांक निकालें
+    async function generateNextFinancialYearCertNo() {
+      const fy = getFinancialYearString(new Date());
+      const prefix = `KSD-NOC/${fy}/`;
+      let maxSeq = 0;
+
+      const { data: existing } = await sb.from('noc_applications').select('cert_no');
+      (existing || []).forEach(row => {
+        if (row.cert_no && row.cert_no.startsWith(prefix)) {
+          const numPart = parseInt(row.cert_no.slice(prefix.length), 10);
+          if (!isNaN(numPart) && numPart > maxSeq) {
+            maxSeq = numPart;
+          }
+        }
+      });
+
+      const nextSeq = String(maxSeq + 1).padStart(3, '0');
+      return `${prefix}${nextSeq}`;
+    }
 
     // Google Input Tools हिंदी टाइपिंग
     async function transliterateWordToHindi(englishWord) {
@@ -1276,7 +1358,7 @@
     // अनापत्ति प्रमाण पत्र (NOC) आवेदन व लेटरपैड PDF फंक्शन
     document.getElementById('nocForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const certCode = 'KSD-NOC-' + Math.floor(1000 + Math.random() * 9000);
+      const certCode = await generateNextFinancialYearCertNo();
       const payload = {
         cert_no: certCode,
         applicant_name: document.getElementById('noc_applicant').value.trim(),
@@ -1298,7 +1380,7 @@
         resBox.classList.remove('hidden');
         resBox.innerHTML = `
           <p class="font-bold text-sm text-emerald-800">✅ आपका अनापत्ति प्रमाण पत्र आवेदन जमा हो गया है!</p>
-          <p class="mt-1">आवेदन क्रमांक: <b>${certCode}</b> | मोबाइल: <b>${payload.mobile}</b></p>
+          <p class="mt-1">प्रमाण पत्र क्रमांक: <b>${certCode}</b> | मोबाइल: <b>${payload.mobile}</b></p>
           <p class="mt-1">अध्यक्ष / सचिव द्वारा स्वीकृति मिलते ही दाईं तरफ अपने मोबाइल नंबर से खोजकर लेटरपैड PDF डाउनलोड कर सकेंगे।</p>`;
         document.getElementById('nocSearchMobile').value = payload.mobile;
         e.target.reset();
@@ -1353,7 +1435,7 @@
     }
 
     function fillAndPrintNoc(item) {
-      document.getElementById('lp-cert-no').innerText = item.cert_no || 'KSD-NOC';
+      document.getElementById('lp-cert-no').innerText = item.cert_no || 'KSD-NOC/2026-27/001';
       document.getElementById('lp-date').innerText = new Date(item.created_at).toLocaleDateString('hi-IN');
       document.getElementById('lp-applicant').innerText = item.applicant_name;
       document.getElementById('lp-father').innerText = item.father_name;
@@ -1379,6 +1461,56 @@
       setTimeout(() => {
         window.print();
       }, 300);
+    }
+
+    // लॉगिन से NOC आवेदन में त्रुटि सुधारने का मोडल
+    function openEditNocModal(index) {
+      const item = cachedNocApps[index];
+      if (!item) return;
+      document.getElementById('enoc_id').value = item.id;
+      document.getElementById('enoc_cert_no').value = item.cert_no || '';
+      document.getElementById('enoc_mobile').value = item.mobile || '';
+      document.getElementById('enoc_applicant').value = item.applicant_name || '';
+      document.getElementById('enoc_father').value = item.father_name || '';
+      document.getElementById('enoc_relation').value = item.relation_type || 'पुत्र';
+      document.getElementById('enoc_child').value = item.child_name || '';
+      document.getElementById('enoc_village').value = item.village || 'दौड़वा';
+      document.getElementById('enoc_tehsil').value = item.tehsil || 'भीकनगांव';
+      document.getElementById('enoc_district').value = item.district || 'खरगोन';
+      document.getElementById('editNocModal').classList.remove('hidden');
+    }
+
+    function closeNocEditModal() {
+      document.getElementById('editNocModal').classList.add('hidden');
+    }
+
+    async function saveEditedNoc() {
+      const id = document.getElementById('enoc_id').value;
+      const updated = {
+        cert_no: document.getElementById('enoc_cert_no').value.trim(),
+        mobile: document.getElementById('enoc_mobile').value.trim(),
+        applicant_name: document.getElementById('enoc_applicant').value.trim(),
+        father_name: document.getElementById('enoc_father').value.trim(),
+        relation_type: document.getElementById('enoc_relation').value,
+        child_name: document.getElementById('enoc_child').value.trim(),
+        village: document.getElementById('enoc_village').value.trim(),
+        tehsil: document.getElementById('enoc_tehsil').value.trim(),
+        district: document.getElementById('enoc_district').value.trim()
+      };
+
+      if (!updated.applicant_name || !updated.father_name || !updated.child_name) {
+        alert('कृपया आवेदक, पिता और पुत्र/पुत्री का पूरा नाम दर्ज करें।');
+        return;
+      }
+
+      const { error } = await sb.from('noc_applications').update(updated).eq('id', id);
+      if (error) {
+        alert('त्रुटि: ' + error.message);
+      } else {
+        alert('प्रमाण पत्र का विवरण सफलतापूर्वक सुधार दिया गया है!');
+        closeNocEditModal();
+        loadAdminData();
+      }
     }
 
     async function approveNoc(id) {
@@ -1676,7 +1808,7 @@
         if (cachedNocApps.length === 0) {
           nocBody.innerHTML = `<tr><td colspan="7" class="p-3 border text-center text-slate-400">अभी कोई अनापत्ति प्रमाण पत्र आवेदन नहीं आया है।</td></tr>`;
         } else {
-          cachedNocApps.forEach(item => {
+          cachedNocApps.forEach((item, idx) => {
             const isApp = item.status === 'approved';
             const safeData = encodeURIComponent(JSON.stringify(item));
             nocBody.innerHTML += `
@@ -1695,6 +1827,9 @@
                   ${!isApp
                     ? `<button onclick="approveNoc('${item.id}')" class="block w-full bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded text-xs font-bold">✅ स्वीकृत करें</button>`
                     : `<button onclick="fillAndPrintNocFromEncoded('${safeData}')" class="block w-full bg-indigo-700 hover:bg-indigo-800 text-white px-2.5 py-1 rounded text-xs font-bold">🖨️ लेटरपैड PDF</button>`}
+                  <button onclick="openEditNocModal(${idx})" class="block w-full bg-amber-600 hover:bg-amber-700 text-white px-2.5 py-1 rounded text-xs font-bold">
+                    ✏️ सुधारें
+                  </button>
                   <button onclick="deleteNoc('${item.id}')" class="block w-full bg-rose-100 hover:bg-rose-200 text-rose-800 px-2.5 py-1 rounded text-xs font-bold">🗑️ हटाएं</button>
                 </td>
               </tr>`;
