@@ -10,6 +10,7 @@
   <style>
     body { font-family: 'Noto Sans Devanagari', sans-serif; background-color: #f8fafc; }
     .tab-active { border-bottom: 3px solid #ea580c; color: #ea580c; font-weight: 700; }
+    .sig-img { mix-blend-mode: multiply; }
 
     @media print {
       body * { visibility: hidden; }
@@ -238,7 +239,7 @@
           <div class="space-y-4">
             <div>
               <h3 class="text-lg font-bold text-emerald-900">📥 स्वीकृत अनापत्ति प्रमाण पत्र (PDF) डाउनलोड करें</h3>
-              <p class="text-xs text-slate-500">आवेदन में दिया गया मोबाइल नंबर लिखकर खोजें। लॉगिन से स्वीकृति मिलते ही यहाँ से लेटरपैड PDF डाउनलोड/प्रिंट हो जाएगा।</p>
+              <p class="text-xs text-slate-500">आवेदन में दिया गया मोबाइल नंबर लिखकर खोजें। लॉगिन से स्वीकृति मिलते ही डिजिटल हस्ताक्षर सहित लेटरपैड PDF डाउनलोड हो जाएगा।</p>
             </div>
 
             <div class="flex gap-2">
@@ -254,12 +255,12 @@
           </div>
 
           <div class="mt-6 p-3.5 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900">
-            <b>नोट:</b> प्रमाण पत्र अध्यक्ष / सचिव लॉगिन से स्वीकृत होने के बाद ही आधिकारिक लेटरपैड PDF डाउनलोड के लिए उपलब्ध होगा।
+            <b>नोट:</b> प्रमाण पत्र अध्यक्ष / सचिव लॉगिन से स्वीकृत होने के बाद ही डिजिटल हस्ताक्षर युक्त लेटरपैड PDF डाउनलोड के लिए उपलब्ध होगा।
           </div>
         </div>
       </div>
 
-      <!-- लेटरपैड प्रिंट / PDF प्रीव्यू बॉक्स (बिना ॐ आइकन, वित्तीय वर्ष क्रमांक सहित) -->
+      <!-- लेटरपैड प्रिंट / PDF प्रीव्यू बॉक्स (डिजिटल हस्ताक्षर सहित) -->
       <div id="nocPrintArea" class="bg-white p-8 rounded-xl shadow-md border-2 border-orange-700 max-w-3xl mx-auto">
         <div class="border-b-4 border-double border-orange-700 pb-4 mb-6 text-center">
           <h2 class="text-xl md:text-2xl font-extrabold text-orange-800 tracking-wide">
@@ -294,12 +295,19 @@
           </p>
         </div>
 
-        <div class="mt-16 pt-8 flex justify-between items-end text-sm font-bold text-slate-800 px-4">
+        <!-- स्वीकृति के बाद डिजिटल हस्ताक्षर एवं पदनाम -->
+        <div class="mt-12 pt-4 flex justify-between items-end text-sm font-bold text-slate-800 px-4">
           <div class="text-center">
+            <div class="h-14 flex items-end justify-center mb-1">
+              <img id="lp-sig-img-sachiv" src="" alt="सचिव हस्ताक्षर" class="hidden max-h-14 object-contain sig-img">
+            </div>
             <div class="border-t border-slate-600 w-44 pt-1">हस्ताक्षर सचिव</div>
             <div class="text-xs font-normal text-slate-600" id="lp-sign-sachiv">कुशवाह समाज ग्राम इकाई दौड़वा</div>
           </div>
           <div class="text-center">
+            <div class="h-14 flex items-end justify-center mb-1">
+              <img id="lp-sig-img-adhyaksh" src="" alt="अध्यक्ष हस्ताक्षर" class="hidden max-h-14 object-contain sig-img">
+            </div>
             <div class="border-t border-slate-600 w-48 pt-1">हस्ताक्षर एवं मुहर अध्यक्ष</div>
             <div class="text-xs font-normal text-slate-600" id="lp-sign-adhyaksh">कुशवाह समाज ग्राम इकाई दौड़वा</div>
           </div>
@@ -606,7 +614,7 @@
       <!-- अनापत्ति प्रमाण पत्र (NOC) आवेदन स्वीकृति, सुधार एवं लेटरपैड PDF पैनल -->
       <div class="bg-white p-5 rounded-xl shadow-sm border border-indigo-300 no-print">
         <h3 class="text-lg font-bold text-indigo-900 mb-1">📜 अनापत्ति प्रमाण पत्र (NOC) आवेदन प्रबंधन, सुधार एवं स्वीकृति</h3>
-        <p class="text-xs text-slate-500 mb-3">आवेदन में किसी भी त्रुटि को सुधारने के लिए <b>"✏️ सुधारें"</b> और प्रमाण पत्र जारी करने के लिए <b>"✅ स्वीकृत करें"</b> दबाएं।</p>
+        <p class="text-xs text-slate-500 mb-3">आवेदन में किसी भी त्रुटि को सुधारने के लिए <b>"✏️ सुधारें"</b> और प्रमाण पत्र जारी करने के लिए <b>"✅ स्वीकृत करें"</b> दबाएं—स्वीकृत होते ही लेटरपैड पर डिजिटल हस्ताक्षर आ जाएंगे।</p>
         <div class="overflow-x-auto">
           <table class="w-full text-sm text-left border-collapse">
             <thead class="bg-indigo-50 text-indigo-950">
@@ -625,13 +633,14 @@
         </div>
       </div>
 
-      <!-- अध्यक्ष एवं सचिव की सार्वजनिक फोटो, नाम और मोबाइल नंबर अपडेट करने का पैनल -->
+      <!-- अध्यक्ष एवं सचिव की सार्वजनिक फोटो, नाम, मोबाइल नंबर एवं डिजिटल हस्ताक्षर अपलोड पैनल -->
       <div class="bg-white p-5 rounded-xl shadow-sm border border-amber-300 no-print">
-        <h3 class="text-lg font-bold text-amber-900 mb-1">🪪 अध्यक्ष एवं सचिव का सार्वजनिक प्रोफाइल (फोटो, नाम व मोबाइल नंबर)</h3>
-        <p class="text-xs text-slate-500 mb-4">यहाँ से अपडेट की गई जानकारी मुख्य पृष्ठ पर सभी समाजजनों को दिखाई देगी।</p>
+        <h3 class="text-lg font-bold text-amber-900 mb-1">🪪 अध्यक्ष एवं सचिव का प्रोफाइल एवं डिजिटल हस्ताक्षर (Signature) अपलोड</h3>
+        <p class="text-xs text-slate-500 mb-4">यहाँ अपलोड किए गए हस्ताक्षर (Signature) किसी भी प्रमाण पत्र या रिपोर्ट की स्वीकृति (Approval) के बाद PDF/प्रिंट में स्वतः दिखाई देंगे।</p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <!-- अध्यक्ष कार्ड -->
           <div class="bg-orange-50/50 p-4 rounded-xl border border-orange-200 space-y-3">
-            <h4 class="font-bold text-orange-800">अध्यक्ष महोदय का विवरण</h4>
+            <h4 class="font-bold text-orange-800">अध्यक्ष महोदय का विवरण व हस्ताक्षर</h4>
             <div>
               <label class="block text-xs font-semibold mb-1">अध्यक्ष का पूरा नाम *</label>
               <input type="text" id="ob_adhyaksh_name" class="hindi-type w-full border rounded-lg p-2 bg-white" placeholder="अध्यक्ष का नाम लिखें">
@@ -644,13 +653,19 @@
               <label class="block text-xs font-semibold mb-1">अध्यक्ष की फोटो चुनें (JPG / PNG)</label>
               <input type="file" id="ob_adhyaksh_photo" accept="image/*" class="w-full border rounded-lg p-1.5 text-xs bg-white">
             </div>
+            <div class="bg-white p-2.5 rounded-lg border border-orange-200">
+              <label class="block text-xs font-bold text-orange-900 mb-1">✍️ अध्यक्ष के हस्ताक्षर (Signature) अपलोड करें (PNG / JPG)</label>
+              <input type="file" id="ob_adhyaksh_sig" accept="image/*" class="w-full border rounded p-1 text-xs bg-slate-50">
+              <div id="preview_sig_adhyaksh" class="mt-2"></div>
+            </div>
             <button type="button" onclick="saveOfficeBearer('adhyaksh')" class="bg-orange-600 hover:bg-orange-700 text-white font-bold px-4 py-2 rounded-lg text-xs shadow">
-              💾 अध्यक्ष विवरण सुरक्षित करें
+              💾 अध्यक्ष विवरण व हस्ताक्षर सुरक्षित करें
             </button>
           </div>
 
+          <!-- सचिव कार्ड -->
           <div class="bg-blue-50/50 p-4 rounded-xl border border-blue-200 space-y-3">
-            <h4 class="font-bold text-blue-800">सचिव महोदय का विवरण</h4>
+            <h4 class="font-bold text-blue-800">सचिव महोदय का विवरण व हस्ताक्षर</h4>
             <div>
               <label class="block text-xs font-semibold mb-1">सचिव का पूरा नाम *</label>
               <input type="text" id="ob_sachiv_name" class="hindi-type w-full border rounded-lg p-2 bg-white" placeholder="सचिव का नाम लिखें">
@@ -663,8 +678,13 @@
               <label class="block text-xs font-semibold mb-1">सचिव की फोटो चुनें (JPG / PNG)</label>
               <input type="file" id="ob_sachiv_photo" accept="image/*" class="w-full border rounded-lg p-1.5 text-xs bg-white">
             </div>
+            <div class="bg-white p-2.5 rounded-lg border border-blue-200">
+              <label class="block text-xs font-bold text-blue-900 mb-1">✍️ सचिव के हस्ताक्षर (Signature) अपलोड करें (PNG / JPG)</label>
+              <input type="file" id="ob_sachiv_sig" accept="image/*" class="w-full border rounded p-1 text-xs bg-slate-50">
+              <div id="preview_sig_sachiv" class="mt-2"></div>
+            </div>
             <button type="button" onclick="saveOfficeBearer('sachiv')" class="bg-blue-700 hover:bg-blue-800 text-white font-bold px-4 py-2 rounded-lg text-xs shadow">
-              💾 सचिव विवरण सुरक्षित करें
+              💾 सचिव विवरण व हस्ताक्षर सुरक्षित करें
             </button>
           </div>
         </div>
@@ -748,7 +768,7 @@
         </div>
       </div>
 
-      <!-- आधिकारिक रोकड़ बही (CASH BOOK) प्रिंट एवं PDF रजिस्टर -->
+      <!-- आधिकारिक रोकड़ बही (CASH BOOK) प्रिंट एवं PDF रजिस्टर (डिजिटल हस्ताक्षर सहित) -->
       <div id="cashbookPrintArea" class="bg-white p-6 rounded-xl shadow-sm border border-emerald-300">
         <div class="flex flex-wrap justify-between items-center border-b-2 border-emerald-700 pb-3 mb-4">
           <div>
@@ -792,12 +812,18 @@
           </table>
         </div>
 
-        <div class="mt-10 pt-6 flex justify-between text-xs font-bold text-slate-700">
+        <div class="mt-10 pt-4 flex justify-between items-end text-xs font-bold text-slate-700">
           <div class="text-center">
+            <div class="h-12 flex items-end justify-center mb-1">
+              <img id="cb-sig-img-sachiv" src="" alt="सचिव हस्ताक्षर" class="hidden max-h-12 object-contain sig-img">
+            </div>
             <div class="border-t border-slate-500 w-40 pt-1">हस्ताक्षर सचिव</div>
             <div class="text-[11px] font-normal text-slate-500" id="cb-sign-sachiv">कुशवाह समाज</div>
           </div>
           <div class="text-center">
+            <div class="h-12 flex items-end justify-center mb-1">
+              <img id="cb-sig-img-adhyaksh" src="" alt="अध्यक्ष हस्ताक्षर" class="hidden max-h-12 object-contain sig-img">
+            </div>
             <div class="border-t border-slate-500 w-40 pt-1">हस्ताक्षर एवं मुहर अध्यक्ष</div>
             <div class="text-[11px] font-normal text-slate-500" id="cb-sign-adhyaksh">कुशवाह समाज</div>
           </div>
@@ -1272,7 +1298,8 @@
             designation: key === 'adhyaksh' ? 'अध्यक्ष' : 'सचिव',
             full_name: 'नाम अपडेट नहीं किया गया',
             mobile: '',
-            photo_url: ''
+            photo_url: '',
+            signature_url: ''
           };
           officeBearersMap[key] = b;
 
@@ -1293,21 +1320,38 @@
             </div>`;
         });
 
+        // अध्यक्ष विवरण व हस्ताक्षर प्रीव्यू
         if (officeBearersMap['adhyaksh']) {
-          document.getElementById('ob_adhyaksh_name').value = officeBearersMap['adhyaksh'].full_name || '';
-          document.getElementById('ob_adhyaksh_mobile').value = officeBearersMap['adhyaksh'].mobile || '';
-          const signA = document.getElementById('cb-sign-adhyaksh');
-          if (signA && officeBearersMap['adhyaksh'].full_name) signA.innerText = officeBearersMap['adhyaksh'].full_name;
-          const lpSignA = document.getElementById('lp-sign-adhyaksh');
-          if (lpSignA && officeBearersMap['adhyaksh'].full_name) lpSignA.innerText = officeBearersMap['adhyaksh'].full_name + ' (अध्यक्ष)';
+          const a = officeBearersMap['adhyaksh'];
+          document.getElementById('ob_adhyaksh_name').value = a.full_name || '';
+          document.getElementById('ob_adhyaksh_mobile').value = a.mobile || '';
+          if (a.full_name) {
+            document.getElementById('cb-sign-adhyaksh').innerText = a.full_name;
+            document.getElementById('lp-sign-adhyaksh').innerText = a.full_name + ' (अध्यक्ष)';
+          }
+          const prevA = document.getElementById('preview_sig_adhyaksh');
+          const cbSigA = document.getElementById('cb-sig-img-adhyaksh');
+          if (a.signature_url) {
+            if (prevA) prevA.innerHTML = `<span class="text-[11px] text-emerald-700 block">वर्तमान अपलोड हस्ताक्षर:</span><img src="${a.signature_url}" class="h-10 border rounded bg-white p-1 mt-0.5 sig-img">`;
+            if (cbSigA) { cbSigA.src = a.signature_url; cbSigA.classList.remove('hidden'); }
+          }
         }
+
+        // सचिव विवरण व हस्ताक्षर प्रीव्यू
         if (officeBearersMap['sachiv']) {
-          document.getElementById('ob_sachiv_name').value = officeBearersMap['sachiv'].full_name || '';
-          document.getElementById('ob_sachiv_mobile').value = officeBearersMap['sachiv'].mobile || '';
-          const signS = document.getElementById('cb-sign-sachiv');
-          if (signS && officeBearersMap['sachiv'].full_name) signS.innerText = officeBearersMap['sachiv'].full_name;
-          const lpSignS = document.getElementById('lp-sign-sachiv');
-          if (lpSignS && officeBearersMap['sachiv'].full_name) lpSignS.innerText = officeBearersMap['sachiv'].full_name + ' (सचिव)';
+          const s = officeBearersMap['sachiv'];
+          document.getElementById('ob_sachiv_name').value = s.full_name || '';
+          document.getElementById('ob_sachiv_mobile').value = s.mobile || '';
+          if (s.full_name) {
+            document.getElementById('cb-sign-sachiv').innerText = s.full_name;
+            document.getElementById('lp-sign-sachiv').innerText = s.full_name + ' (सचिव)';
+          }
+          const prevS = document.getElementById('preview_sig_sachiv');
+          const cbSigS = document.getElementById('cb-sig-img-sachiv');
+          if (s.signature_url) {
+            if (prevS) prevS.innerHTML = `<span class="text-[11px] text-emerald-700 block">वर्तमान अपलोड हस्ताक्षर:</span><img src="${s.signature_url}" class="h-10 border rounded bg-white p-1 mt-0.5 sig-img">`;
+            if (cbSigS) { cbSigS.src = s.signature_url; cbSigS.classList.remove('hidden'); }
+          }
         }
       } catch (e) {
         grid.innerHTML = '<div class="text-xs text-slate-500">पदाधिकारी विवरण लोड नहीं हो सका।</div>';
@@ -1318,6 +1362,7 @@
       const nameVal = document.getElementById(`ob_${roleKey}_name`).value.trim();
       const mobileVal = document.getElementById(`ob_${roleKey}_mobile`).value.trim();
       const fileInput = document.getElementById(`ob_${roleKey}_photo`);
+      const sigInput = document.getElementById(`ob_${roleKey}_sig`);
 
       if (!nameVal) {
         alert('कृपया पूरा नाम दर्ज करें।');
@@ -1325,6 +1370,7 @@
       }
 
       let photoUrl = officeBearersMap[roleKey]?.photo_url || '';
+      let signatureUrl = officeBearersMap[roleKey]?.signature_url || '';
 
       if (fileInput.files.length > 0) {
         const file = fileInput.files[0];
@@ -1338,19 +1384,33 @@
         photoUrl = pubUrl.publicUrl;
       }
 
+      if (sigInput && sigInput.files.length > 0) {
+        const sigFile = sigInput.files[0];
+        const sigFileName = `sig_${roleKey}_${Date.now()}_${sigFile.name}`;
+        const { error: sigErr } = await sb.storage.from('receipts').upload(sigFileName, sigFile);
+        if (sigErr) {
+          alert('हस्ताक्षर अपलोड त्रुटि: ' + sigErr.message);
+          return;
+        }
+        const { data: sigPub } = sb.storage.from('receipts').getPublicUrl(sigFileName);
+        signatureUrl = sigPub.publicUrl;
+      }
+
       const { error } = await sb.from('office_bearers').upsert({
         role_key: roleKey,
         designation: roleKey === 'adhyaksh' ? 'अध्यक्ष' : 'सचिव',
         full_name: nameVal,
         mobile: mobileVal,
-        photo_url: photoUrl
+        photo_url: photoUrl,
+        signature_url: signatureUrl
       });
 
       if (error) {
         alert('त्रुटि: ' + error.message);
       } else {
-        alert(`${roleKey === 'adhyaksh' ? 'अध्यक्ष' : 'सचिव'} का विवरण और फोटो सफलतापूर्वक अपडेट हो गई!`);
+        alert(`${roleKey === 'adhyaksh' ? 'अध्यक्ष' : 'सचिव'} का विवरण और डिजिटल हस्ताक्षर सफलतापूर्वक सुरक्षित हो गए!`);
         fileInput.value = '';
+        if (sigInput) sigInput.value = '';
         loadOfficeBearers();
       }
     }
@@ -1381,7 +1441,7 @@
         resBox.innerHTML = `
           <p class="font-bold text-sm text-emerald-800">✅ आपका अनापत्ति प्रमाण पत्र आवेदन जमा हो गया है!</p>
           <p class="mt-1">प्रमाण पत्र क्रमांक: <b>${certCode}</b> | मोबाइल: <b>${payload.mobile}</b></p>
-          <p class="mt-1">अध्यक्ष / सचिव द्वारा स्वीकृति मिलते ही दाईं तरफ अपने मोबाइल नंबर से खोजकर लेटरपैड PDF डाउनलोड कर सकेंगे।</p>`;
+          <p class="mt-1">अध्यक्ष / सचिव द्वारा स्वीकृति मिलते ही दाईं तरफ अपने मोबाइल नंबर से खोजकर डिजिटल हस्ताक्षर सहित लेटरपैड PDF डाउनलोड कर सकेंगे।</p>`;
         document.getElementById('nocSearchMobile').value = payload.mobile;
         e.target.reset();
         document.getElementById('noc_village').value = 'दौड़वा';
@@ -1422,7 +1482,7 @@
             <p class="text-xs text-slate-700">श्री <b>${item.applicant_name}</b> पिता <b>${item.father_name}</b> (${item.relation_type}: <b>${item.child_name}</b>)</p>
             ${isApproved
               ? `<button type="button" onclick="fillAndPrintNocFromEncoded('${safeData}')" class="mt-2 w-full bg-indigo-700 hover:bg-indigo-800 text-white font-bold py-2 rounded-lg text-xs shadow">
-                  📄 लेटरपैड PDF डाउनलोड / प्रिंट करें
+                  📄 डिजिटल हस्ताक्षरित PDF डाउनलोड / प्रिंट करें
                 </button>`
               : `<p class="text-[11px] text-amber-800 mt-1">पदाधिकारी लॉगिन से स्वीकृति मिलते ही यहाँ PDF डाउनलोड बटन आ जाएगा।</p>`}
           </div>`;
@@ -1446,6 +1506,27 @@
       document.getElementById('lp-village').innerText = item.village || 'दौड़वा';
       document.getElementById('lp-tehsil').innerText = item.tehsil || 'भीकनगांव';
       document.getElementById('lp-district').innerText = item.district || 'खरगोन';
+
+      // केवल स्वीकृति (approved) के बाद ही लेटरपैड पर डिजिटल हस्ताक्षर दिखाएं
+      const sigImgSachiv = document.getElementById('lp-sig-img-sachiv');
+      const sigImgAdhyaksh = document.getElementById('lp-sig-img-adhyaksh');
+      if (item.status === 'approved') {
+        if (officeBearersMap['sachiv']?.signature_url) {
+          sigImgSachiv.src = officeBearersMap['sachiv'].signature_url;
+          sigImgSachiv.classList.remove('hidden');
+        } else {
+          sigImgSachiv.classList.add('hidden');
+        }
+        if (officeBearersMap['adhyaksh']?.signature_url) {
+          sigImgAdhyaksh.src = officeBearersMap['adhyaksh'].signature_url;
+          sigImgAdhyaksh.classList.remove('hidden');
+        } else {
+          sigImgAdhyaksh.classList.add('hidden');
+        }
+      } else {
+        sigImgSachiv.classList.add('hidden');
+        sigImgAdhyaksh.classList.add('hidden');
+      }
 
       showTab('noc');
       setTimeout(() => {
@@ -1517,7 +1598,7 @@
       const { error } = await sb.from('noc_applications').update({ status: 'approved' }).eq('id', id);
       if (error) alert('त्रुटि: ' + error.message);
       else {
-        alert('अनापत्ति प्रमाण पत्र स्वीकृत कर दिया गया है! अब लेटरपैड PDF डाउनलोड किया जा सकता है।');
+        alert('अनापत्ति प्रमाण पत्र स्वीकृत कर दिया गया है! अब डिजिटल हस्ताक्षर सहित लेटरपैड PDF डाउनलोड किया जा सकता है।');
         loadAdminData();
       }
     }
