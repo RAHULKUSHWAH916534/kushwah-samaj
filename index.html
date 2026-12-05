@@ -6,11 +6,32 @@
   <title>Kushwah Samaj Digital Parivar | आधिकारिक पोर्टल</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Noto Sans Devanagari', sans-serif; background-color: #f8fafc; }
     .tab-active { border-bottom: 3px solid #ea580c; color: #ea580c; font-weight: 700; }
-    .sig-img { mix-blend-mode: multiply; }
+    .sig-img {
+      mix-blend-mode: multiply;
+      max-width: 150px !important;
+      max-height: 58px !important;
+      width: auto !important;
+      height: auto !important;
+      object-fit: contain !important;
+      display: block;
+      margin: 0 auto;
+    }
+    .leader-avatar {
+      width: 72px !important;
+      height: 72px !important;
+      min-width: 72px !important;
+      max-width: 72px !important;
+      max-height: 72px !important;
+      object-fit: cover !important;
+      object-position: center top !important;
+      border-radius: 9999px;
+      overflow: hidden;
+    }
 
     @media print {
       body * { visibility: hidden; }
@@ -45,7 +66,7 @@
         top: 0;
         width: 100%;
         background: white;
-        padding: 20px;
+        padding: 22px;
         border: 2px solid #b45309 !important;
         box-shadow: none !important;
       }
@@ -173,7 +194,7 @@
           <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
             <div>
               <h2 class="text-xl font-bold text-indigo-900">📜 अनापत्ति प्रमाण पत्र आवेदन</h2>
-              <p class="text-xs text-slate-500">अपना नाम, पिता का नाम और पुत्र/पुत्री का नाम भरकर आवेदन करें।</p>
+              <p class="text-xs text-slate-500">अपना नाम, पिता का नाम, पुत्र/पुत्री का नाम एवं उम्र भरकर आवेदन करें।</p>
             </div>
             <span class="text-[11px] bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full font-semibold">
               🌐 हिंदी टाइपिंग चालू
@@ -192,17 +213,21 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div>
-                <label class="block font-semibold mb-1">पुत्र या पुत्री चुनें *</label>
+                <label class="block font-semibold mb-1">पुत्री / पुत्र चुनें *</label>
                 <select id="noc_relation" required class="w-full border rounded-lg p-2.5">
-                  <option value="पुत्र">पुत्र</option>
                   <option value="पुत्री">पुत्री</option>
+                  <option value="पुत्र">पुत्र</option>
                 </select>
               </div>
               <div>
-                <label class="block font-semibold mb-1">पुत्र / पुत्री का पूरा नाम *</label>
-                <input type="text" id="noc_child" required class="hindi-type w-full border rounded-lg p-2.5" placeholder="पुत्र या पुत्री का नाम">
+                <label class="block font-semibold mb-1">पुत्री / पुत्र का पूरा नाम *</label>
+                <input type="text" id="noc_child" required class="hindi-type w-full border rounded-lg p-2.5" placeholder="पुत्री या पुत्र का नाम">
+              </div>
+              <div>
+                <label class="block font-semibold mb-1">उम्र (वर्ष) *</label>
+                <input type="number" id="noc_age" required min="1" max="100" class="w-full border rounded-lg p-2.5" placeholder="उदा. 22">
               </div>
             </div>
 
@@ -222,7 +247,7 @@
             </div>
 
             <div>
-              <label class="block font-semibold mb-1">मोबाइल नंबर (स्वीकृति के बाद PDF खोजने हेतु) *</label>
+              <label class="block font-semibold mb-1">मोबाइल नंबर (स्वीकृति के बाद PDF डाउनलोड हेतु) *</label>
               <input type="tel" id="noc_mobile" required pattern="[0-9]{10}" class="w-full border rounded-lg p-2.5" placeholder="10 अंकों का मोबाइल नंबर">
             </div>
 
@@ -238,8 +263,8 @@
         <div class="bg-white p-6 rounded-xl shadow-sm border border-emerald-200 flex flex-col justify-between">
           <div class="space-y-4">
             <div>
-              <h3 class="text-lg font-bold text-emerald-900">📥 स्वीकृत अनापत्ति प्रमाण पत्र (PDF) डाउनलोड करें</h3>
-              <p class="text-xs text-slate-500">आवेदन में दिया गया मोबाइल नंबर लिखकर खोजें। लॉगिन से स्वीकृति मिलते ही डिजिटल हस्ताक्षर सहित लेटरपैड PDF डाउनलोड हो जाएगा।</p>
+              <h3 class="text-lg font-bold text-emerald-900">📥 स्वीकृत प्रमाण-पत्र मोबाइल में PDF डाउनलोड करें</h3>
+              <p class="text-xs text-slate-500">आवेदन में दिया गया मोबाइल नंबर लिखकर खोजें। लॉगिन से स्वीकृति मिलते ही सीधे मोबाइल में PDF डाउनलोड एवं प्रिंट कर सकेंगे।</p>
             </div>
 
             <div class="flex gap-2">
@@ -255,14 +280,14 @@
           </div>
 
           <div class="mt-6 p-3.5 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900">
-            <b>नोट:</b> प्रमाण पत्र अध्यक्ष / सचिव लॉगिन से स्वीकृत होने के बाद ही डिजिटल हस्ताक्षर युक्त लेटरपैड PDF डाउनलोड के लिए उपलब्ध होगा।
+            <b>नोट:</b> प्रमाण पत्र अध्यक्ष / सचिव लॉगिन से स्वीकृत होने के बाद ही डिजिटल हस्ताक्षर, सील और मोबाइल नंबर सहित लेटरपैड PDF डाउनलोड के लिए उपलब्ध होगा।
           </div>
         </div>
       </div>
 
-      <!-- लेटरपैड प्रिंट / PDF प्रीव्यू बॉक्स (डिजिटल हस्ताक्षर सहित) -->
+      <!-- लेटरपैड प्रिंट / PDF प्रीव्यू बॉक्स (सटीक प्रमाण - पत्र प्रारूप व सील/मोबाइल नंबर सहित) -->
       <div id="nocPrintArea" class="bg-white p-8 rounded-xl shadow-md border-2 border-orange-700 max-w-3xl mx-auto">
-        <div class="border-b-4 border-double border-orange-700 pb-4 mb-6 text-center">
+        <div class="border-b-4 border-double border-orange-700 pb-4 mb-5 text-center">
           <h2 class="text-xl md:text-2xl font-extrabold text-orange-800 tracking-wide">
             क्षत्रिय कुशवाह समाज पूर्व निमाड़ खंडवा
           </h2>
@@ -276,46 +301,50 @@
         </div>
 
         <div class="text-center my-5">
-          <span class="inline-block border-b-2 border-slate-900 text-xl font-extrabold tracking-wider px-4 pb-1 text-slate-900">
-            अनापत्ति प्रमाण पत्र
+          <span class="inline-block border-b-2 border-slate-900 text-xl md:text-2xl font-extrabold tracking-wider px-5 pb-1 text-slate-900">
+            प्रमाण - पत्र
           </span>
         </div>
 
         <div class="text-base md:text-lg leading-loose text-justify text-slate-900 space-y-5 px-2 my-6">
           <p class="indent-10">
-            प्रमाणित किया जाता है कि श्री <strong id="lp-applicant" class="underline decoration-dotted px-2">........................................</strong>
+            प्रमाणित किया जाता है, कि श्री <strong id="lp-applicant" class="underline decoration-dotted px-2">........................................</strong>
             पिता <strong id="lp-father" class="underline decoration-dotted px-2">........................................</strong>
-            के <strong id="lp-relation">पुत्र / पुत्री</strong> <strong id="lp-child" class="underline decoration-dotted px-2">........................................</strong>
-            जाति पिछड़ा वर्ग, उपजाति काछी, निवासी ग्राम <strong id="lp-village">दौड़वा</strong>, तहसील <strong id="lp-tehsil">भीकनगांव</strong>, जिला <strong id="lp-district">खरगोन</strong>
-            के मूल निवासी होकर यह ग्राम दौड़वा में कुशवाह समाज पंच से जुड़े हुए हैं एवं यह किसी भी सामाजिक प्रतिबंध से बंधित नहीं हैं व समाज का किसी भी प्रकार से कोई बकाया इन पर शेष नहीं है। साथ ही उपरोक्त लिखित <strong id="lp-relation-2">पुत्र / पुत्री</strong>
-            <strong id="lp-child-2" class="underline decoration-dotted px-2">........................................</strong> पूर्व से अविवाहित हैं।
+            कि <strong id="lp-relation">पुत्री / पुत्र</strong> <strong id="lp-child" class="underline decoration-dotted px-2">........................................</strong>
+            उम्र <strong id="lp-age" class="underline decoration-dotted px-2">......</strong> वर्ष निवासी ग्राम <strong id="lp-village">दौड़वा</strong> तह. <strong id="lp-tehsil">भीकनगांव</strong> जिला <strong id="lp-district">खरगोन</strong> [म.प्र.] के मूल निवासी होकर यह ग्राम पंच दौड़वा से जुड़े हुऐ है। तथा समाज के किसी भी प्रकार के नियम अनुसार प्रतीबंधीत नहीं है। ना हि इन पर सामाज का कोई लेन-देन बाकि है। इन्के उपरोक्त लिखीत् <strong id="lp-relation-2">पुत्री / पुत्र</strong>
+            <strong id="lp-child-2" class="underline decoration-dotted px-2">........................................</strong> पूर्व से विवाहीत नही है।
           </p>
           <p class="indent-10 font-semibold">
-            प्रार्थी के मांगने पर यह प्रमाण पत्र दिया गया सो सही।
+            प्रार्थी के मांगने पर यह प्रमाण-पत्र दिया गया सो सही।
           </p>
         </div>
 
-        <!-- स्वीकृति के बाद डिजिटल हस्ताक्षर एवं पदनाम -->
-        <div class="mt-12 pt-4 flex justify-between items-end text-sm font-bold text-slate-800 px-4">
-          <div class="text-center">
-            <div class="h-14 flex items-end justify-center mb-1">
-              <img id="lp-sig-img-sachiv" src="" alt="सचिव हस्ताक्षर" class="hidden max-h-14 object-contain sig-img">
+        <!-- स्वीकृति के बाद डिजिटल हस्ताक्षर, सील, नाम एवं मोबाइल नंबर -->
+        <div class="mt-12 pt-4 flex justify-between items-end text-sm font-bold text-slate-800 px-2">
+          <div class="text-center w-60">
+            <div class="h-16 flex items-end justify-center mb-1 overflow-hidden">
+              <img id="lp-sig-img-sachiv" src="" alt="सचिव हस्ताक्षर व सील" class="hidden sig-img">
             </div>
-            <div class="border-t border-slate-600 w-44 pt-1">हस्ताक्षर सचिव</div>
-            <div class="text-xs font-normal text-slate-600" id="lp-sign-sachiv">कुशवाह समाज ग्राम इकाई दौड़वा</div>
+            <div class="border-t border-slate-700 pt-1">हस्ताक्षर एवं सील सचिव</div>
+            <div class="text-xs font-semibold text-slate-800 mt-0.5" id="lp-sign-sachiv">कुशवाह समाज ग्राम इकाई दौड़वा</div>
+            <div class="text-xs font-bold text-slate-900" id="lp-mob-sachiv"></div>
           </div>
-          <div class="text-center">
-            <div class="h-14 flex items-end justify-center mb-1">
-              <img id="lp-sig-img-adhyaksh" src="" alt="अध्यक्ष हस्ताक्षर" class="hidden max-h-14 object-contain sig-img">
+          <div class="text-center w-60">
+            <div class="h-16 flex items-end justify-center mb-1 overflow-hidden">
+              <img id="lp-sig-img-adhyaksh" src="" alt="अध्यक्ष हस्ताक्षर व सील" class="hidden sig-img">
             </div>
-            <div class="border-t border-slate-600 w-48 pt-1">हस्ताक्षर एवं मुहर अध्यक्ष</div>
-            <div class="text-xs font-normal text-slate-600" id="lp-sign-adhyaksh">कुशवाह समाज ग्राम इकाई दौड़वा</div>
+            <div class="border-t border-slate-700 pt-1">हस्ताक्षर एवं सील अध्यक्ष</div>
+            <div class="text-xs font-semibold text-slate-800 mt-0.5" id="lp-sign-adhyaksh">कुशवाह समाज ग्राम इकाई दौड़वा</div>
+            <div class="text-xs font-bold text-slate-900" id="lp-mob-adhyaksh"></div>
           </div>
         </div>
 
-        <div class="mt-6 text-center no-print border-t pt-4">
-          <button type="button" onclick="printNocLetterhead()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-6 py-2.5 rounded-lg text-sm shadow">
-            🖨️ यह लेटरपैड PDF सेव करें / प्रिंट निकालें
+        <div class="mt-6 flex flex-wrap justify-center gap-3 no-print border-t pt-4">
+          <button type="button" onclick="downloadNocPdfMobile()" class="bg-indigo-700 hover:bg-indigo-800 text-white font-bold px-5 py-2.5 rounded-lg text-sm shadow">
+            📥 मोबाइल में सीधा PDF डाउनलोड करें
+          </button>
+          <button type="button" onclick="printNocLetterhead()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-5 py-2.5 rounded-lg text-sm shadow">
+            🖨️ प्रिंट निकालें
           </button>
         </div>
       </div>
@@ -614,7 +643,7 @@
       <!-- अनापत्ति प्रमाण पत्र (NOC) आवेदन स्वीकृति, सुधार एवं लेटरपैड PDF पैनल -->
       <div class="bg-white p-5 rounded-xl shadow-sm border border-indigo-300 no-print">
         <h3 class="text-lg font-bold text-indigo-900 mb-1">📜 अनापत्ति प्रमाण पत्र (NOC) आवेदन प्रबंधन, सुधार एवं स्वीकृति</h3>
-        <p class="text-xs text-slate-500 mb-3">आवेदन में किसी भी त्रुटि को सुधारने के लिए <b>"✏️ सुधारें"</b> और प्रमाण पत्र जारी करने के लिए <b>"✅ स्वीकृत करें"</b> दबाएं—स्वीकृत होते ही लेटरपैड पर डिजिटल हस्ताक्षर आ जाएंगे।</p>
+        <p class="text-xs text-slate-500 mb-3">आवेदन में त्रुटि सुधारने के लिए <b>"✏️ सुधारें"</b>, हटाने के लिए <b>"🗑️ हटाएं"</b> और जारी करने के लिए <b>"✅ स्वीकृत करें"</b> दबाएं।</p>
         <div class="overflow-x-auto">
           <table class="w-full text-sm text-left border-collapse">
             <thead class="bg-indigo-50 text-indigo-950">
@@ -622,7 +651,7 @@
                 <th class="p-2 border">क्रमांक / दिनांक</th>
                 <th class="p-2 border">आवेदक (श्री)</th>
                 <th class="p-2 border">पिता का नाम</th>
-                <th class="p-2 border">पुत्र / पुत्री का नाम</th>
+                <th class="p-2 border">पुत्री / पुत्र व उम्र</th>
                 <th class="p-2 border">निवासी / मोबाइल</th>
                 <th class="p-2 border">स्थिति</th>
                 <th class="p-2 border">कार्रवाई</th>
@@ -633,10 +662,10 @@
         </div>
       </div>
 
-      <!-- अध्यक्ष एवं सचिव की सार्वजनिक फोटो, नाम, मोबाइल नंबर एवं डिजिटल हस्ताक्षर अपलोड पैनल -->
+      <!-- अध्यक्ष एवं सचिव की सार्वजनिक फोटो, नाम, मोबाइल नंबर एवं डिजिटल हस्ताक्षर व सील अपलोड पैनल -->
       <div class="bg-white p-5 rounded-xl shadow-sm border border-amber-300 no-print">
-        <h3 class="text-lg font-bold text-amber-900 mb-1">🪪 अध्यक्ष एवं सचिव का प्रोफाइल एवं डिजिटल हस्ताक्षर (Signature) अपलोड</h3>
-        <p class="text-xs text-slate-500 mb-4">यहाँ अपलोड किए गए हस्ताक्षर (Signature) किसी भी प्रमाण पत्र या रिपोर्ट की स्वीकृति (Approval) के बाद PDF/प्रिंट में स्वतः दिखाई देंगे।</p>
+        <h3 class="text-lg font-bold text-amber-900 mb-1">🪪 अध्यक्ष एवं सचिव का प्रोफाइल, मोबाइल नंबर एवं हस्ताक्षर व सील अपलोड</h3>
+        <p class="text-xs text-slate-500 mb-4">सीधे <b>📷 कैमरा से फोटो खींचकर</b> या <b>🖼️ गैलरी से क्रॉप की हुई फोटो चुनकर</b> अपलोड करें। फोटो अपने तय बॉक्स में साफ दिखेगी।</p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
           <!-- अध्यक्ष कार्ड -->
           <div class="bg-orange-50/50 p-4 rounded-xl border border-orange-200 space-y-3">
@@ -649,17 +678,41 @@
               <label class="block text-xs font-semibold mb-1">अध्यक्ष का मोबाइल नंबर *</label>
               <input type="tel" id="ob_adhyaksh_mobile" class="w-full border rounded-lg p-2 bg-white" placeholder="10 अंकों का मोबाइल नंबर">
             </div>
-            <div>
-              <label class="block text-xs font-semibold mb-1">अध्यक्ष की फोटो चुनें (JPG / PNG)</label>
-              <input type="file" id="ob_adhyaksh_photo" accept="image/*" class="w-full border rounded-lg p-1.5 text-xs bg-white">
-            </div>
+
+            <!-- अध्यक्ष फोटो: कैमरा या गैलरी -->
             <div class="bg-white p-2.5 rounded-lg border border-orange-200">
-              <label class="block text-xs font-bold text-orange-900 mb-1">✍️ अध्यक्ष के हस्ताक्षर (Signature) अपलोड करें (PNG / JPG)</label>
-              <input type="file" id="ob_adhyaksh_sig" accept="image/*" class="w-full border rounded p-1 text-xs bg-slate-50">
+              <label class="block text-xs font-semibold mb-1.5">अध्यक्ष की फोटो अपलोड करें:</label>
+              <div class="flex flex-wrap gap-2">
+                <label class="cursor-pointer bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
+                  📷 कैमरा से खींचें
+                  <input type="file" id="ob_adhyaksh_photo_cam" accept="image/*" capture="user" class="hidden" onchange="handleBearerFileSelect('adhyaksh', 'photo', this)">
+                </label>
+                <label class="cursor-pointer bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
+                  🖼️ गैलरी से चुनें
+                  <input type="file" id="ob_adhyaksh_photo_gal" accept="image/*" class="hidden" onchange="handleBearerFileSelect('adhyaksh', 'photo', this)">
+                </label>
+              </div>
+              <div id="preview_photo_adhyaksh" class="mt-2"></div>
+            </div>
+
+            <!-- अध्यक्ष हस्ताक्षर व सील: कैमरा या गैलरी -->
+            <div class="bg-white p-2.5 rounded-lg border border-orange-200">
+              <label class="block text-xs font-bold text-orange-900 mb-1.5">✍️ अध्यक्ष के हस्ताक्षर व सील (Signature & Seal):</label>
+              <div class="flex flex-wrap gap-2">
+                <label class="cursor-pointer bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
+                  📷 कैमरा से खींचें
+                  <input type="file" id="ob_adhyaksh_sig_cam" accept="image/*" capture="environment" class="hidden" onchange="handleBearerFileSelect('adhyaksh', 'sig', this)">
+                </label>
+                <label class="cursor-pointer bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
+                  🖼️ गैलरी से चुनें
+                  <input type="file" id="ob_adhyaksh_sig_gal" accept="image/*" class="hidden" onchange="handleBearerFileSelect('adhyaksh', 'sig', this)">
+                </label>
+              </div>
               <div id="preview_sig_adhyaksh" class="mt-2"></div>
             </div>
-            <button type="button" onclick="saveOfficeBearer('adhyaksh')" class="bg-orange-600 hover:bg-orange-700 text-white font-bold px-4 py-2 rounded-lg text-xs shadow">
-              💾 अध्यक्ष विवरण व हस्ताक्षर सुरक्षित करें
+
+            <button type="button" onclick="saveOfficeBearer('adhyaksh')" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold px-4 py-2.5 rounded-lg text-xs shadow">
+              💾 अध्यक्ष विवरण, फोटो व हस्ताक्षर सुरक्षित करें
             </button>
           </div>
 
@@ -674,17 +727,41 @@
               <label class="block text-xs font-semibold mb-1">सचिव का मोबाइल नंबर *</label>
               <input type="tel" id="ob_sachiv_mobile" class="w-full border rounded-lg p-2 bg-white" placeholder="10 अंकों का मोबाइल नंबर">
             </div>
-            <div>
-              <label class="block text-xs font-semibold mb-1">सचिव की फोटो चुनें (JPG / PNG)</label>
-              <input type="file" id="ob_sachiv_photo" accept="image/*" class="w-full border rounded-lg p-1.5 text-xs bg-white">
-            </div>
+
+            <!-- सचिव फोटो: कैमरा या गैलरी -->
             <div class="bg-white p-2.5 rounded-lg border border-blue-200">
-              <label class="block text-xs font-bold text-blue-900 mb-1">✍️ सचिव के हस्ताक्षर (Signature) अपलोड करें (PNG / JPG)</label>
-              <input type="file" id="ob_sachiv_sig" accept="image/*" class="w-full border rounded p-1 text-xs bg-slate-50">
+              <label class="block text-xs font-semibold mb-1.5">सचिव की फोटो अपलोड करें:</label>
+              <div class="flex flex-wrap gap-2">
+                <label class="cursor-pointer bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
+                  📷 कैमरा से खींचें
+                  <input type="file" id="ob_sachiv_photo_cam" accept="image/*" capture="user" class="hidden" onchange="handleBearerFileSelect('sachiv', 'photo', this)">
+                </label>
+                <label class="cursor-pointer bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
+                  🖼️ गैलरी से चुनें
+                  <input type="file" id="ob_sachiv_photo_gal" accept="image/*" class="hidden" onchange="handleBearerFileSelect('sachiv', 'photo', this)">
+                </label>
+              </div>
+              <div id="preview_photo_sachiv" class="mt-2"></div>
+            </div>
+
+            <!-- सचिव हस्ताक्षर व सील: कैमरा या गैलरी -->
+            <div class="bg-white p-2.5 rounded-lg border border-blue-200">
+              <label class="block text-xs font-bold text-blue-900 mb-1.5">✍️ सचिव के हस्ताक्षर व सील (Signature & Seal):</label>
+              <div class="flex flex-wrap gap-2">
+                <label class="cursor-pointer bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
+                  📷 कैमरा से खींचें
+                  <input type="file" id="ob_sachiv_sig_cam" accept="image/*" capture="environment" class="hidden" onchange="handleBearerFileSelect('sachiv', 'sig', this)">
+                </label>
+                <label class="cursor-pointer bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
+                  🖼️ गैलरी से चुनें
+                  <input type="file" id="ob_sachiv_sig_gal" accept="image/*" class="hidden" onchange="handleBearerFileSelect('sachiv', 'sig', this)">
+                </label>
+              </div>
               <div id="preview_sig_sachiv" class="mt-2"></div>
             </div>
-            <button type="button" onclick="saveOfficeBearer('sachiv')" class="bg-blue-700 hover:bg-blue-800 text-white font-bold px-4 py-2 rounded-lg text-xs shadow">
-              💾 सचिव विवरण व हस्ताक्षर सुरक्षित करें
+
+            <button type="button" onclick="saveOfficeBearer('sachiv')" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold px-4 py-2.5 rounded-lg text-xs shadow">
+              💾 सचिव विवरण, फोटो व हस्ताक्षर सुरक्षित करें
             </button>
           </div>
         </div>
@@ -732,8 +809,18 @@
             <input type="date" id="ie_date" required class="w-full border rounded-lg p-2">
           </div>
           <div>
-            <label class="block font-semibold mb-1">रसीद फोटो / PDF अपलोड करें</label>
-            <input type="file" id="ie_receipt" accept="image/*,.pdf" class="w-full border rounded-lg p-1.5 text-xs">
+            <label class="block font-semibold mb-1">रसीद अपलोड (कैमरा या गैलरी):</label>
+            <div class="flex flex-wrap gap-2 mt-1">
+              <label class="cursor-pointer bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">
+                📷 कैमरा
+                <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleReceiptSelect(this)">
+              </label>
+              <label class="cursor-pointer bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">
+                🖼️ गैलरी / PDF
+                <input type="file" accept="image/*,.pdf" class="hidden" onchange="handleReceiptSelect(this)">
+              </label>
+            </div>
+            <span id="receiptSelectedLabel" class="text-[11px] text-emerald-700 block mt-1"></span>
           </div>
           <div class="md:col-span-2">
             <label class="block font-semibold mb-1">बुकिंग कार्य / विवरण (जैसे: विवाह कार्यक्रम, सगाई, बैठक आदि)</label>
@@ -747,10 +834,10 @@
         </form>
       </div>
 
-      <!-- अध्यक्ष स्वीकृति एवं सुधार पैनल -->
+      <!-- अध्यक्ष स्वीकृति, सुधार एवं हटाने का पैनल -->
       <div class="bg-white p-5 rounded-xl shadow-sm border no-print">
-        <h3 class="text-lg font-bold text-slate-800 mb-1">✅ आय-व्यय / दान / धर्मशाला बुकिंग स्वीकृति एवं सुधार पैनल</h3>
-        <p class="text-xs text-slate-500 mb-3">किसी भी गलत प्रविष्टि को सुधारने के लिए <b>"✏️ सुधारें"</b> बटन दबाएं।</p>
+        <h3 class="text-lg font-bold text-slate-800 mb-1">✅ आय-व्यय / दान / धर्मशाला बुकिंग स्वीकृति, सुधार एवं हटाएं</h3>
+        <p class="text-xs text-slate-500 mb-3">किसी भी गलत प्रविष्टि को सुधारने के लिए <b>"✏️ सुधारें"</b> या स्थायी रूप से हटाने के लिए <b>"🗑️ हटाएं"</b> दबाएं।</p>
         <div class="overflow-x-auto">
           <table class="w-full text-sm text-left border-collapse">
             <thead class="bg-slate-100">
@@ -760,7 +847,7 @@
                 <th class="p-2 border">श्रेणी व विवरण</th>
                 <th class="p-2 border">राशि</th>
                 <th class="p-2 border">स्थिति</th>
-                <th class="p-2 border">कार्रवाई (स्वीकृति / सुधार)</th>
+                <th class="p-2 border">कार्रवाई (स्वीकृति / सुधार / हटाएं)</th>
               </tr>
             </thead>
             <tbody id="admin-finance-table"></tbody>
@@ -768,7 +855,7 @@
         </div>
       </div>
 
-      <!-- आधिकारिक रोकड़ बही (CASH BOOK) प्रिंट एवं PDF रजिस्टर (डिजिटल हस्ताक्षर सहित) -->
+      <!-- आधिकारिक रोकड़ बही (CASH BOOK) प्रिंट एवं PDF रजिस्टर (डिजिटल हस्ताक्षर, सील व मोबाइल नंबर सहित) -->
       <div id="cashbookPrintArea" class="bg-white p-6 rounded-xl shadow-sm border border-emerald-300">
         <div class="flex flex-wrap justify-between items-center border-b-2 border-emerald-700 pb-3 mb-4">
           <div>
@@ -813,29 +900,31 @@
         </div>
 
         <div class="mt-10 pt-4 flex justify-between items-end text-xs font-bold text-slate-700">
-          <div class="text-center">
-            <div class="h-12 flex items-end justify-center mb-1">
-              <img id="cb-sig-img-sachiv" src="" alt="सचिव हस्ताक्षर" class="hidden max-h-12 object-contain sig-img">
+          <div class="text-center w-52">
+            <div class="h-14 flex items-end justify-center mb-1 overflow-hidden">
+              <img id="cb-sig-img-sachiv" src="" alt="सचिव हस्ताक्षर व सील" class="hidden sig-img">
             </div>
-            <div class="border-t border-slate-500 w-40 pt-1">हस्ताक्षर सचिव</div>
-            <div class="text-[11px] font-normal text-slate-500" id="cb-sign-sachiv">कुशवाह समाज</div>
+            <div class="border-t border-slate-600 pt-1">हस्ताक्षर एवं सील सचिव</div>
+            <div class="text-[11px] font-semibold text-slate-700 mt-0.5" id="cb-sign-sachiv">कुशवाह समाज</div>
+            <div class="text-[11px] font-bold text-slate-900" id="cb-mob-sachiv"></div>
           </div>
-          <div class="text-center">
-            <div class="h-12 flex items-end justify-center mb-1">
-              <img id="cb-sig-img-adhyaksh" src="" alt="अध्यक्ष हस्ताक्षर" class="hidden max-h-12 object-contain sig-img">
+          <div class="text-center w-52">
+            <div class="h-14 flex items-end justify-center mb-1 overflow-hidden">
+              <img id="cb-sig-img-adhyaksh" src="" alt="अध्यक्ष हस्ताक्षर व सील" class="hidden sig-img">
             </div>
-            <div class="border-t border-slate-500 w-40 pt-1">हस्ताक्षर एवं मुहर अध्यक्ष</div>
-            <div class="text-[11px] font-normal text-slate-500" id="cb-sign-adhyaksh">कुशवाह समाज</div>
+            <div class="border-t border-slate-600 pt-1">हस्ताक्षर एवं सील अध्यक्ष</div>
+            <div class="text-[11px] font-semibold text-slate-700 mt-0.5" id="cb-sign-adhyaksh">कुशवाह समाज</div>
+            <div class="text-[11px] font-bold text-slate-900" id="cb-mob-adhyaksh"></div>
           </div>
         </div>
       </div>
 
-      <!-- परिवार सत्यापन, सदस्य जोड़ने एवं बकाया राशि दर्ज करने का पैनल -->
+      <!-- परिवार सत्यापन, सदस्य जोड़ने, बकाया दर्ज करने एवं हटाने का पैनल -->
       <div class="bg-white p-5 rounded-xl shadow-sm border no-print">
         <div class="flex flex-wrap justify-between items-center mb-3 gap-2">
           <div>
-            <h3 class="text-lg font-bold text-slate-800">👨‍👩‍👧‍👦 पंजीकृत परिवार प्रबंधन, सत्यापन एवं बकाया प्रविष्टि</h3>
-            <p class="text-xs text-slate-500">किसी भी परिवार में सदस्य जोड़ने या बकाया राशि (₹) दर्ज/संपादित करने के लिए दाईं तरफ बटन दबाएं।</p>
+            <h3 class="text-lg font-bold text-slate-800">👨‍👩‍👧‍👦 पंजीकृत परिवार प्रबंधन, सत्यापन, बकाया व हटाने का पैनल</h3>
+            <p class="text-xs text-slate-500">किसी भी परिवार में सदस्य जोड़ने, बकाया राशि लिखने या गलत प्रविष्टि हटाने के लिए दाईं तरफ बटन दबाएं।</p>
           </div>
         </div>
         <div class="overflow-x-auto">
@@ -950,15 +1039,19 @@
           <input type="text" id="enoc_father" required class="hindi-type w-full border rounded-lg p-2">
         </div>
         <div>
-          <label class="block font-semibold mb-1">पुत्र / पुत्री *</label>
+          <label class="block font-semibold mb-1">पुत्री / पुत्र *</label>
           <select id="enoc_relation" class="w-full border rounded-lg p-2">
-            <option value="पुत्र">पुत्र</option>
             <option value="पुत्री">पुत्री</option>
+            <option value="पुत्र">पुत्र</option>
           </select>
         </div>
         <div>
-          <label class="block font-semibold mb-1">पुत्र / पुत्री का नाम *</label>
+          <label class="block font-semibold mb-1">पुत्री / पुत्र का नाम *</label>
           <input type="text" id="enoc_child" required class="hindi-type w-full border rounded-lg p-2">
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">उम्र (वर्ष) *</label>
+          <input type="number" id="enoc_age" min="1" max="100" required class="w-full border rounded-lg p-2">
         </div>
         <div>
           <label class="block font-semibold mb-1">ग्राम *</label>
@@ -968,7 +1061,7 @@
           <label class="block font-semibold mb-1">तहसील *</label>
           <input type="text" id="enoc_tehsil" required class="hindi-type w-full border rounded-lg p-2">
         </div>
-        <div class="md:col-span-2">
+        <div>
           <label class="block font-semibold mb-1">जिला *</label>
           <input type="text" id="enoc_district" required class="hindi-type w-full border rounded-lg p-2">
         </div>
@@ -1121,7 +1214,38 @@
     let cachedNocApps = [];
     let officeBearersMap = {};
 
-    // वित्तीय वर्ष स्ट्रिंग निकालें (जैसे: 2026-27)
+    // कैमरा या गैलरी से चुनी गई फाइलें स्टोर करने हेतु
+    const selectedBearerFiles = {
+      adhyaksh: { photo: null, sig: null },
+      sachiv: { photo: null, sig: null }
+    };
+    let selectedReceiptFile = null;
+
+    function handleBearerFileSelect(roleKey, kind, inputEl) {
+      if (!inputEl.files || inputEl.files.length === 0) return;
+      const file = inputEl.files[0];
+      selectedBearerFiles[roleKey][kind] = file;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const previewDiv = document.getElementById(`preview_${kind}_${roleKey}`);
+        if (!previewDiv) return;
+        if (kind === 'photo') {
+          previewDiv.innerHTML = `<span class="text-[11px] text-emerald-700 block">चयनित नई फोटो:</span><img src="${e.target.result}" class="leader-avatar border-2 border-orange-500 mt-1">`;
+        } else {
+          previewDiv.innerHTML = `<span class="text-[11px] text-emerald-700 block">चयनित नया हस्ताक्षर व सील:</span><img src="${e.target.result}" class="sig-img border rounded bg-white p-1 mt-1">`;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleReceiptSelect(inputEl) {
+      if (!inputEl.files || inputEl.files.length === 0) return;
+      selectedReceiptFile = inputEl.files[0];
+      const lbl = document.getElementById('receiptSelectedLabel');
+      if (lbl) lbl.innerText = '✅ चयनित रसीद: ' + selectedReceiptFile.name;
+    }
+
     function getFinancialYearString(dateObj = new Date()) {
       const year = dateObj.getFullYear();
       const month = dateObj.getMonth() + 1;
@@ -1132,7 +1256,6 @@
       }
     }
 
-    // वित्तीय वर्ष में लगातार बढ़ने वाला अगला प्रमाण पत्र क्रमांक निकालें
     async function generateNextFinancialYearCertNo() {
       const fy = getFinancialYearString(new Date());
       const prefix = `KSD-NOC/${fy}/`;
@@ -1152,7 +1275,6 @@
       return `${prefix}${nextSeq}`;
     }
 
-    // Google Input Tools हिंदी टाइपिंग
     async function transliterateWordToHindi(englishWord) {
       if (!/^[a-zA-Z]+$/.test(englishWord)) return englishWord;
       try {
@@ -1304,15 +1426,15 @@
           officeBearersMap[key] = b;
 
           const avatarHtml = b.photo_url
-            ? `<img src="${b.photo_url}" alt="${b.designation}" class="w-20 h-20 rounded-full object-cover border-2 border-orange-500 shadow">`
-            : `<div class="w-20 h-20 rounded-full bg-orange-100 border-2 border-orange-300 flex items-center justify-center text-2xl font-bold text-orange-700">${b.designation[0]}</div>`;
+            ? `<div class="leader-avatar border-2 border-orange-500 shadow bg-white"><img src="${b.photo_url}" alt="${b.designation}" class="w-full h-full object-cover object-top"></div>`
+            : `<div class="leader-avatar bg-orange-100 border-2 border-orange-300 flex items-center justify-center text-2xl font-bold text-orange-700">${b.designation[0]}</div>`;
 
           grid.innerHTML += `
             <div class="flex items-center gap-4 p-4 rounded-xl bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200">
               ${avatarHtml}
-              <div>
+              <div class="min-w-0">
                 <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded bg-orange-600 text-white mb-1">${b.designation}</span>
-                <h3 class="text-lg font-bold text-slate-800">${b.full_name || 'नाम उपलब्ध नहीं'}</h3>
+                <h3 class="text-lg font-bold text-slate-800 truncate">${b.full_name || 'नाम उपलब्ध नहीं'}</h3>
                 <p class="text-sm font-semibold text-blue-700 mt-0.5">
                   ${b.mobile ? `📞 <a href="tel:${b.mobile}" class="underline">${b.mobile}</a>` : '📞 मोबाइल नंबर उपलब्ध नहीं'}
                 </p>
@@ -1320,36 +1442,54 @@
             </div>`;
         });
 
-        // अध्यक्ष विवरण व हस्ताक्षर प्रीव्यू
+        // अध्यक्ष विवरण, मोबाइल नंबर व हस्ताक्षर/सील प्रीव्यू
         if (officeBearersMap['adhyaksh']) {
           const a = officeBearersMap['adhyaksh'];
           document.getElementById('ob_adhyaksh_name').value = a.full_name || '';
           document.getElementById('ob_adhyaksh_mobile').value = a.mobile || '';
           if (a.full_name) {
-            document.getElementById('cb-sign-adhyaksh').innerText = a.full_name;
+            document.getElementById('cb-sign-adhyaksh').innerText = a.full_name + ' (अध्यक्ष)';
             document.getElementById('lp-sign-adhyaksh').innerText = a.full_name + ' (अध्यक्ष)';
           }
+          const mobTextA = a.mobile ? `मो. ${a.mobile}` : '';
+          document.getElementById('cb-mob-adhyaksh').innerText = mobTextA;
+          document.getElementById('lp-mob-adhyaksh').innerText = mobTextA;
+
+          const prevPhotoA = document.getElementById('preview_photo_adhyaksh');
+          if (a.photo_url && prevPhotoA) {
+            prevPhotoA.innerHTML = `<span class="text-[11px] text-slate-600 block">वर्तमान फोटो:</span><img src="${a.photo_url}" class="leader-avatar border border-orange-400 mt-1">`;
+          }
+
           const prevA = document.getElementById('preview_sig_adhyaksh');
           const cbSigA = document.getElementById('cb-sig-img-adhyaksh');
           if (a.signature_url) {
-            if (prevA) prevA.innerHTML = `<span class="text-[11px] text-emerald-700 block">वर्तमान अपलोड हस्ताक्षर:</span><img src="${a.signature_url}" class="h-10 border rounded bg-white p-1 mt-0.5 sig-img">`;
+            if (prevA) prevA.innerHTML = `<span class="text-[11px] text-emerald-700 block">वर्तमान अपलोड हस्ताक्षर व सील:</span><img src="${a.signature_url}" class="sig-img border rounded bg-white p-1 mt-1">`;
             if (cbSigA) { cbSigA.src = a.signature_url; cbSigA.classList.remove('hidden'); }
           }
         }
 
-        // सचिव विवरण व हस्ताक्षर प्रीव्यू
+        // सचिव विवरण, मोबाइल नंबर व हस्ताक्षर/सील प्रीव्यू
         if (officeBearersMap['sachiv']) {
           const s = officeBearersMap['sachiv'];
           document.getElementById('ob_sachiv_name').value = s.full_name || '';
           document.getElementById('ob_sachiv_mobile').value = s.mobile || '';
           if (s.full_name) {
-            document.getElementById('cb-sign-sachiv').innerText = s.full_name;
+            document.getElementById('cb-sign-sachiv').innerText = s.full_name + ' (सचिव)';
             document.getElementById('lp-sign-sachiv').innerText = s.full_name + ' (सचिव)';
           }
+          const mobTextS = s.mobile ? `मो. ${s.mobile}` : '';
+          document.getElementById('cb-mob-sachiv').innerText = mobTextS;
+          document.getElementById('lp-mob-sachiv').innerText = mobTextS;
+
+          const prevPhotoS = document.getElementById('preview_photo_sachiv');
+          if (s.photo_url && prevPhotoS) {
+            prevPhotoS.innerHTML = `<span class="text-[11px] text-slate-600 block">वर्तमान फोटो:</span><img src="${s.photo_url}" class="leader-avatar border border-blue-400 mt-1">`;
+          }
+
           const prevS = document.getElementById('preview_sig_sachiv');
           const cbSigS = document.getElementById('cb-sig-img-sachiv');
           if (s.signature_url) {
-            if (prevS) prevS.innerHTML = `<span class="text-[11px] text-emerald-700 block">वर्तमान अपलोड हस्ताक्षर:</span><img src="${s.signature_url}" class="h-10 border rounded bg-white p-1 mt-0.5 sig-img">`;
+            if (prevS) prevS.innerHTML = `<span class="text-[11px] text-emerald-700 block">वर्तमान अपलोड हस्ताक्षर व सील:</span><img src="${s.signature_url}" class="sig-img border rounded bg-white p-1 mt-1">`;
             if (cbSigS) { cbSigS.src = s.signature_url; cbSigS.classList.remove('hidden'); }
           }
         }
@@ -1361,8 +1501,8 @@
     async function saveOfficeBearer(roleKey) {
       const nameVal = document.getElementById(`ob_${roleKey}_name`).value.trim();
       const mobileVal = document.getElementById(`ob_${roleKey}_mobile`).value.trim();
-      const fileInput = document.getElementById(`ob_${roleKey}_photo`);
-      const sigInput = document.getElementById(`ob_${roleKey}_sig`);
+      const photoFile = selectedBearerFiles[roleKey].photo;
+      const sigFile = selectedBearerFiles[roleKey].sig;
 
       if (!nameVal) {
         alert('कृपया पूरा नाम दर्ज करें।');
@@ -1372,10 +1512,9 @@
       let photoUrl = officeBearersMap[roleKey]?.photo_url || '';
       let signatureUrl = officeBearersMap[roleKey]?.signature_url || '';
 
-      if (fileInput.files.length > 0) {
-        const file = fileInput.files[0];
-        const fileName = `leader_${roleKey}_${Date.now()}_${file.name}`;
-        const { error: upErr } = await sb.storage.from('receipts').upload(fileName, file);
+      if (photoFile) {
+        const fileName = `leader_${roleKey}_${Date.now()}_${photoFile.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+        const { error: upErr } = await sb.storage.from('receipts').upload(fileName, photoFile);
         if (upErr) {
           alert('फोटो अपलोड त्रुटि: ' + upErr.message);
           return;
@@ -1384,9 +1523,8 @@
         photoUrl = pubUrl.publicUrl;
       }
 
-      if (sigInput && sigInput.files.length > 0) {
-        const sigFile = sigInput.files[0];
-        const sigFileName = `sig_${roleKey}_${Date.now()}_${sigFile.name}`;
+      if (sigFile) {
+        const sigFileName = `sig_${roleKey}_${Date.now()}_${sigFile.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
         const { error: sigErr } = await sb.storage.from('receipts').upload(sigFileName, sigFile);
         if (sigErr) {
           alert('हस्ताक्षर अपलोड त्रुटि: ' + sigErr.message);
@@ -1408,9 +1546,9 @@
       if (error) {
         alert('त्रुटि: ' + error.message);
       } else {
-        alert(`${roleKey === 'adhyaksh' ? 'अध्यक्ष' : 'सचिव'} का विवरण और डिजिटल हस्ताक्षर सफलतापूर्वक सुरक्षित हो गए!`);
-        fileInput.value = '';
-        if (sigInput) sigInput.value = '';
+        alert(`${roleKey === 'adhyaksh' ? 'अध्यक्ष' : 'सचिव'} का विवरण, मोबाइल नंबर और फोटो/हस्ताक्षर सुरक्षित हो गए!`);
+        selectedBearerFiles[roleKey].photo = null;
+        selectedBearerFiles[roleKey].sig = null;
         loadOfficeBearers();
       }
     }
@@ -1425,6 +1563,7 @@
         father_name: document.getElementById('noc_father').value.trim(),
         relation_type: document.getElementById('noc_relation').value,
         child_name: document.getElementById('noc_child').value.trim(),
+        child_age: document.getElementById('noc_age').value.trim(),
         village: document.getElementById('noc_village').value.trim(),
         tehsil: document.getElementById('noc_tehsil').value.trim(),
         district: document.getElementById('noc_district').value.trim(),
@@ -1439,9 +1578,9 @@
         const resBox = document.getElementById('nocSubmitResult');
         resBox.classList.remove('hidden');
         resBox.innerHTML = `
-          <p class="font-bold text-sm text-emerald-800">✅ आपका अनापत्ति प्रमाण पत्र आवेदन जमा हो गया है!</p>
+          <p class="font-bold text-sm text-emerald-800">✅ आपका प्रमाण-पत्र आवेदन जमा हो गया है!</p>
           <p class="mt-1">प्रमाण पत्र क्रमांक: <b>${certCode}</b> | मोबाइल: <b>${payload.mobile}</b></p>
-          <p class="mt-1">अध्यक्ष / सचिव द्वारा स्वीकृति मिलते ही दाईं तरफ अपने मोबाइल नंबर से खोजकर डिजिटल हस्ताक्षर सहित लेटरपैड PDF डाउनलोड कर सकेंगे।</p>`;
+          <p class="mt-1">अध्यक्ष / सचिव द्वारा स्वीकृति मिलते ही दाईं तरफ अपने मोबाइल नंबर से खोजकर सीधे मोबाइल में PDF डाउनलोड व प्रिंट कर सकेंगे।</p>`;
         document.getElementById('nocSearchMobile').value = payload.mobile;
         e.target.reset();
         document.getElementById('noc_village').value = 'दौड़वा';
@@ -1479,22 +1618,22 @@
                 ${isApproved ? '✅ स्वीकृत (Approved)' : '⏳ स्वीकृति लंबित'}
               </span>
             </div>
-            <p class="text-xs text-slate-700">श्री <b>${item.applicant_name}</b> पिता <b>${item.father_name}</b> (${item.relation_type}: <b>${item.child_name}</b>)</p>
+            <p class="text-xs text-slate-700">श्री <b>${item.applicant_name}</b> पिता <b>${item.father_name}</b> (${item.relation_type}: <b>${item.child_name}</b>, उम्र: ${item.child_age || '-'} वर्ष)</p>
             ${isApproved
-              ? `<button type="button" onclick="fillAndPrintNocFromEncoded('${safeData}')" class="mt-2 w-full bg-indigo-700 hover:bg-indigo-800 text-white font-bold py-2 rounded-lg text-xs shadow">
-                  📄 डिजिटल हस्ताक्षरित PDF डाउनलोड / प्रिंट करें
-                </button>`
-              : `<p class="text-[11px] text-amber-800 mt-1">पदाधिकारी लॉगिन से स्वीकृति मिलते ही यहाँ PDF डाउनलोड बटन आ जाएगा।</p>`}
+              ? `<div class="mt-2 grid grid-cols-2 gap-2">
+                  <button type="button" onclick="populateNocAndDownload('${safeData}')" class="bg-indigo-700 hover:bg-indigo-800 text-white font-bold py-2 rounded-lg text-xs shadow">
+                    📥 PDF डाउनलोड करें
+                  </button>
+                  <button type="button" onclick="fillAndPrintNocFromEncoded('${safeData}')" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2 rounded-lg text-xs shadow">
+                    🖨️ प्रिंट निकालें
+                  </button>
+                </div>`
+              : `<p class="text-[11px] text-amber-800 mt-1">पदाधिकारी लॉगिन से स्वीकृति मिलते ही यहाँ PDF डाउनलोड व प्रिंट बटन आ जाएगा।</p>`}
           </div>`;
       });
     }
 
-    function fillAndPrintNocFromEncoded(encodedStr) {
-      const item = JSON.parse(decodeURIComponent(encodedStr));
-      fillAndPrintNoc(item);
-    }
-
-    function fillAndPrintNoc(item) {
+    function applyNocDataToLetterhead(item) {
       document.getElementById('lp-cert-no').innerText = item.cert_no || 'KSD-NOC/2026-27/001';
       document.getElementById('lp-date').innerText = new Date(item.created_at).toLocaleDateString('hi-IN');
       document.getElementById('lp-applicant').innerText = item.applicant_name;
@@ -1503,11 +1642,11 @@
       document.getElementById('lp-relation-2').innerText = item.relation_type;
       document.getElementById('lp-child').innerText = item.child_name;
       document.getElementById('lp-child-2').innerText = item.child_name;
+      document.getElementById('lp-age').innerText = item.child_age || '......';
       document.getElementById('lp-village').innerText = item.village || 'दौड़वा';
       document.getElementById('lp-tehsil').innerText = item.tehsil || 'भीकनगांव';
       document.getElementById('lp-district').innerText = item.district || 'खरगोन';
 
-      // केवल स्वीकृति (approved) के बाद ही लेटरपैड पर डिजिटल हस्ताक्षर दिखाएं
       const sigImgSachiv = document.getElementById('lp-sig-img-sachiv');
       const sigImgAdhyaksh = document.getElementById('lp-sig-img-adhyaksh');
       if (item.status === 'approved') {
@@ -1527,11 +1666,46 @@
         sigImgSachiv.classList.add('hidden');
         sigImgAdhyaksh.classList.add('hidden');
       }
+    }
 
+    function populateNocAndDownload(encodedStr) {
+      const item = JSON.parse(decodeURIComponent(encodedStr));
+      applyNocDataToLetterhead(item);
+      showTab('noc');
+      setTimeout(() => {
+        downloadNocPdfMobile();
+      }, 350);
+    }
+
+    function fillAndPrintNocFromEncoded(encodedStr) {
+      const item = JSON.parse(decodeURIComponent(encodedStr));
+      applyNocDataToLetterhead(item);
       showTab('noc');
       setTimeout(() => {
         printNocLetterhead();
-      }, 300);
+      }, 350);
+    }
+
+    function downloadNocPdfMobile() {
+      const element = document.getElementById('nocPrintArea');
+      const certNo = (document.getElementById('lp-cert-no').innerText || 'NOC').replace(/[^a-zA-Z0-9_-]/g, '_');
+      const noPrintBtns = element.querySelectorAll('.no-print');
+      noPrintBtns.forEach(b => b.style.display = 'none');
+
+      const opt = {
+        margin: 8,
+        filename: `${certNo}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+
+      html2pdf().set(opt).from(element).save().then(() => {
+        noPrintBtns.forEach(b => b.style.display = '');
+      }).catch(() => {
+        noPrintBtns.forEach(b => b.style.display = '');
+        printNocLetterhead();
+      });
     }
 
     function printNocLetterhead() {
@@ -1553,8 +1727,9 @@
       document.getElementById('enoc_mobile').value = item.mobile || '';
       document.getElementById('enoc_applicant').value = item.applicant_name || '';
       document.getElementById('enoc_father').value = item.father_name || '';
-      document.getElementById('enoc_relation').value = item.relation_type || 'पुत्र';
+      document.getElementById('enoc_relation').value = item.relation_type || 'पुत्री';
       document.getElementById('enoc_child').value = item.child_name || '';
+      document.getElementById('enoc_age').value = item.child_age || '';
       document.getElementById('enoc_village').value = item.village || 'दौड़वा';
       document.getElementById('enoc_tehsil').value = item.tehsil || 'भीकनगांव';
       document.getElementById('enoc_district').value = item.district || 'खरगोन';
@@ -1574,6 +1749,7 @@
         father_name: document.getElementById('enoc_father').value.trim(),
         relation_type: document.getElementById('enoc_relation').value,
         child_name: document.getElementById('enoc_child').value.trim(),
+        child_age: document.getElementById('enoc_age').value.trim(),
         village: document.getElementById('enoc_village').value.trim(),
         tehsil: document.getElementById('enoc_tehsil').value.trim(),
         district: document.getElementById('enoc_district').value.trim()
@@ -1598,15 +1774,16 @@
       const { error } = await sb.from('noc_applications').update({ status: 'approved' }).eq('id', id);
       if (error) alert('त्रुटि: ' + error.message);
       else {
-        alert('अनापत्ति प्रमाण पत्र स्वीकृत कर दिया गया है! अब डिजिटल हस्ताक्षर सहित लेटरपैड PDF डाउनलोड किया जा सकता है।');
+        alert('प्रमाण-पत्र स्वीकृत कर दिया गया है! अब मोबाइल में PDF डाउनलोड और प्रिंट किया जा सकता है।');
         loadAdminData();
       }
     }
 
     async function deleteNoc(id) {
-      if (!confirm('क्या आप इस आवेदन को हटाना चाहते हैं?')) return;
+      if (!confirm('क्या आप इस प्रमाण-पत्र आवेदन को स्थायी रूप से हटाना चाहते हैं?')) return;
       const { error } = await sb.from('noc_applications').delete().eq('id', id);
-      if (!error) loadAdminData();
+      if (error) alert('त्रुटि: ' + error.message);
+      else loadAdminData();
     }
 
     async function loadPublicData() {
@@ -1897,7 +2074,7 @@
                 <td class="p-2 border text-xs"><b>${item.cert_no || '-'}</b><br>${item.created_at.slice(0, 10)}</td>
                 <td class="p-2 border font-semibold">श्री ${item.applicant_name}</td>
                 <td class="p-2 border">${item.father_name}</td>
-                <td class="p-2 border">${item.relation_type}: <b>${item.child_name}</b></td>
+                <td class="p-2 border">${item.relation_type}: <b>${item.child_name}</b><br><span class="text-xs text-slate-500">उम्र: ${item.child_age || '-'} वर्ष</span></td>
                 <td class="p-2 border text-xs">${item.village}, ${item.tehsil}<br>📞 <b>${item.mobile}</b></td>
                 <td class="p-2 border">
                   <span class="px-2 py-0.5 rounded text-xs font-bold ${isApp ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
@@ -1907,11 +2084,11 @@
                 <td class="p-2 border space-y-1">
                   ${!isApp
                     ? `<button onclick="approveNoc('${item.id}')" class="block w-full bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded text-xs font-bold">✅ स्वीकृत करें</button>`
-                    : `<button onclick="fillAndPrintNocFromEncoded('${safeData}')" class="block w-full bg-indigo-700 hover:bg-indigo-800 text-white px-2.5 py-1 rounded text-xs font-bold">🖨️ लेटरपैड PDF</button>`}
+                    : `<button onclick="populateNocAndDownload('${safeData}')" class="block w-full bg-indigo-700 hover:bg-indigo-800 text-white px-2.5 py-1 rounded text-xs font-bold">📥 PDF डाउनलोड</button>`}
                   <button onclick="openEditNocModal(${idx})" class="block w-full bg-amber-600 hover:bg-amber-700 text-white px-2.5 py-1 rounded text-xs font-bold">
                     ✏️ सुधारें
                   </button>
-                  <button onclick="deleteNoc('${item.id}')" class="block w-full bg-rose-100 hover:bg-rose-200 text-rose-800 px-2.5 py-1 rounded text-xs font-bold">🗑️ हटाएं</button>
+                  <button onclick="deleteNoc('${item.id}')" class="block w-full bg-rose-600 hover:bg-rose-700 text-white px-2.5 py-1 rounded text-xs font-bold">🗑️ हटाएं</button>
                 </td>
               </tr>`;
           });
@@ -1943,7 +2120,7 @@
               <button onclick="openEditFinanceModal(${idx})" class="block w-full bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1 rounded text-xs font-bold">
                 ✏️ सुधारें
               </button>
-              <button onclick="deleteFinanceEntry('${row.id}')" class="block w-full bg-rose-100 hover:bg-rose-200 text-rose-800 px-2.5 py-1 rounded text-xs font-bold">
+              <button onclick="deleteFinanceEntry('${row.id}')" class="block w-full bg-rose-600 hover:bg-rose-700 text-white px-2.5 py-1 rounded text-xs font-bold">
                 🗑️ हटाएं
               </button>
             </td>
@@ -1992,12 +2169,15 @@
               <button onclick="openEditFamilyModal(${idx})" class="block w-full bg-orange-600 hover:bg-orange-700 text-white px-2.5 py-1 rounded text-xs font-bold">
                 ✏️ सदस्य जोड़ें
               </button>
-              <button onclick="openDueModal(${idx})" class="block w-full bg-rose-600 hover:bg-rose-700 text-white px-2.5 py-1 rounded text-xs font-bold">
+              <button onclick="openDueModal(${idx})" class="block w-full bg-amber-600 hover:bg-amber-700 text-white px-2.5 py-1 rounded text-xs font-bold">
                 ⚠️ बकाया लिखें / सुधारें
               </button>
               ${f.verification_status === 'pending'
-                ? `<button onclick="verifyFamily('${f.id}')" class="block w-full bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1 rounded text-xs font-bold">सत्यापित करें</button>`
+                ? `<button onclick="verifyFamily('${f.id}')" class="block w-full bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1 rounded text-xs font-bold">✅ सत्यापित करें</button>`
                 : `<div class="text-center text-xs text-emerald-700 font-bold">✅ सत्यापित</div>`}
+              <button onclick="deleteFamily('${f.id}')" class="block w-full bg-rose-600 hover:bg-rose-700 text-white px-2.5 py-1 rounded text-xs font-bold">
+                🗑️ परिवार हटाएं
+              </button>
             </td>
           </tr>`;
 
@@ -2020,6 +2200,18 @@
       const todayStr = new Date().toLocaleDateString('hi-IN');
       document.getElementById('censusReportMeta').innerText =
         `दिनांक: ${todayStr} | कुल परिवार: ${cachedAdminFamilies.length} | कुल जनगणना सदस्य: ${totalAllMembers} (आधिकारिक प्रति)`;
+    }
+
+    async function deleteFamily(id) {
+      if (!confirm('क्या आप वाकई इस परिवार की प्रविष्टि को स्थायी रूप से हटाना चाहते हैं?')) return;
+      const { error } = await sb.from('families').delete().eq('id', id);
+      if (error) {
+        alert('हटाने में त्रुटि: ' + error.message);
+      } else {
+        alert('परिवार की प्रविष्टि स्थायी रूप से हटा दी गई है।');
+        loadAdminData();
+        loadPublicData();
+      }
     }
 
     function openEditFinanceModal(index) {
@@ -2072,7 +2264,7 @@
       if (error) {
         alert('त्रुटि: ' + error.message);
       } else {
-        alert('प्रविष्टि हटा दी गई।');
+        alert('प्रविष्टि स्थायी रूप से हटा दी गई।');
         loadAdminData();
         loadPublicData();
       }
@@ -2235,11 +2427,9 @@
     document.getElementById('financeEntryForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       let receiptUrl = null;
-      const fileInput = document.getElementById('ie_receipt');
-      if (fileInput.files.length > 0) {
-        const file = fileInput.files[0];
-        const fileName = `${Date.now()}_${file.name}`;
-        const { error: upErr } = await sb.storage.from('receipts').upload(fileName, file);
+      if (selectedReceiptFile) {
+        const fileName = `${Date.now()}_${selectedReceiptFile.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+        const { error: upErr } = await sb.storage.from('receipts').upload(fileName, selectedReceiptFile);
         if (!upErr) {
           const { data: pubUrl } = sb.storage.from('receipts').getPublicUrl(fileName);
           receiptUrl = pubUrl.publicUrl;
@@ -2262,6 +2452,9 @@
       if (error) alert('त्रुटि: ' + error.message);
       else {
         alert('प्रविष्टि सुरक्षित हो गई!');
+        selectedReceiptFile = null;
+        const lbl = document.getElementById('receiptSelectedLabel');
+        if (lbl) lbl.innerText = '';
         e.target.reset();
         loadAdminData();
         loadPublicData();
